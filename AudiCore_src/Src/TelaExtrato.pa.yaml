@@ -1,0 +1,977 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  TelaExtrato:
+    Properties:
+      Fill: =RGBA(214, 221, 224, 1)
+      OnVisible: =Set(Varfiltro, true); Set(SelectItens, Blank())
+    Children:
+      - BotaoConfig_9:
+          Control: Button@0.0.45
+          Properties:
+            Appearance: ='ButtonCanvas.Appearance'.Transparent
+            Height: =45
+            Icon: ="Settings"
+            IconStyle: ='ButtonCanvas.IconStyle'.Outline
+            Layout: ='ButtonCanvas.Layout'.IconOnly
+            OnSelect: =Navigate(TelaConfiguracao, ScreenTransition.Fade)
+            Text: =
+            Width: =61.13
+            Y: =Parent.Height - 60
+      - TxtConfig_9:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            Height: =16
+            Size: =11.11
+            Text: ="Config"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =61.13
+            Y: =Parent.Height - 25
+      - ImgUsuario_8:
+          Control: Image@2.2.3
+          Properties:
+            Height: =34
+            Image: =User().Image
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Width: =37.79
+            X: =Parent.Width - 45
+            Y: =5
+      - ImgLogo_8:
+          Control: Image@2.2.3
+          Properties:
+            Height: =34
+            Image: ='image-removebg-preview (2)'
+            Width: =108
+            X: =12
+            Y: =5
+      - TxtPagina_8:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Start
+            Height: =23
+            Size: =15.56
+            Text: ="Plataforma de Auditoria Digital"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =724
+            X: =133
+            Y: =10
+      - ContGaleria_7:
+          Control: GroupContainer@1.3.0
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.Semilight
+            Fill: =RGBA(0, 0, 0, 0.09)
+            Height: =Parent.Height - 45
+            RadiusBottomLeft: |+
+              =0
+            RadiusBottomRight: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width - 60
+            X: =61.13
+            Y: =45
+          Children:
+            - Container37:
+                Control: GroupContainer@1.3.0
+                Variant: ManualLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: =95
+                  Width: =181
+                  X: =12
+                  Y: =9
+                Children:
+                  - TextCanvas42:
+                      Control: Text@0.0.51
+                      Properties:
+                        Align: ='TextCanvas.Align'.Center
+                        Height: =75
+                        Size: =30
+                        Text: =CountRows(Gallery12.AllItems)
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =177
+                        X: =4
+                        Y: =20
+                  - Container40:
+                      Control: GroupContainer@1.3.0
+                      Variant: ManualLayout
+                      Properties:
+                        Fill: =RGBA(0, 0, 0, 1)
+                        Height: =20
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: |+
+                          =0
+                        Width: =181
+                      Children:
+                        - TextCanvas44:
+                            Control: Text@0.0.51
+                            Properties:
+                              Align: ='TextCanvas.Align'.Center
+                              FontColor: =RGBA(255, 255, 255, 1)
+                              Height: =20
+                              Text: ="Quantidade de auditorias"
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =181
+            - Selecao:
+                Control: GroupContainer@1.3.0
+                Variant: ManualLayout
+                Properties:
+                  BorderColor: =RGBA(53, 61, 63, 1)
+                  BorderThickness: =1
+                  DropShadow: =DropShadow.Semilight
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: =271
+                  Width: =Parent.Width * 0.985
+                  X: =12
+                  Y: =Parent.Height - Self.Height - 10
+                Children:
+                  - TextInputCanvas5:
+                      Control: TextInput@0.0.54
+                      Properties:
+                        Value: =SelectItens.Dtaauditoria
+                        Visible: =!IsBlank(SelectItens)
+                        Width: =Parent.Width * 0.15
+                        X: =(TextInputCanvas5_1.X + TextInputCanvas5_1.Width)+ Parent.Width * 0.01
+                        Y: =TextInputCanvas5_1.Y
+                  - TextInputCanvas5_1:
+                      Control: TextInput@0.0.54
+                      Properties:
+                        Height: =30
+                        Value: =SelectItens.GP01_auditoria
+                        Visible: =!IsBlank(SelectItens)
+                        Width: =Parent.Width * 0.30
+                        X: =20
+                        Y: =86
+                  - TextInputCanvas5_2:
+                      Control: TextInput@0.0.54
+                      Properties:
+                        Height: =31
+                        Value: =SelectItens.TipoGlosa
+                        Visible: =!IsBlank(SelectItens)
+                        Width: =Parent.Width * 0.11
+                        X: =(TextInputCanvas5_6.X + TextInputCanvas5_6.Width) + Parent.Width * 0.01
+                        Y: =TextInputCanvas5_6.Y
+                  - TextInputCanvas5_3:
+                      Control: TextInput@0.0.54
+                      Properties:
+                        Value: =SelectItens.id_auditores.NomeAuditor
+                        Visible: =!IsBlank(SelectItens)
+                        Width: =Parent.Width * 0.51
+                        X: =(TextInputCanvas5.X + TextInputCanvas5.Width)+ Parent.Width * 0.01
+                        Y: =TextInputCanvas5.Y
+                  - TxtRelatodoauditor:
+                      Control: TextInput@0.0.54
+                      Properties:
+                        Height: =61
+                        Mode: ='TextInputCanvas.Mode'.Multiline
+                        Value: =SelectItens.ObservacaoAuditor
+                        Visible: =!IsBlank(SelectItens)
+                        Width: =Parent.Width * 0.979
+                        X: =20
+                        Y: =202
+                  - TextInputCanvas5_5:
+                      Control: TextInput@0.0.54
+                      Properties:
+                        Height: =30
+                        Value: =SelectItens.id_glosa.CodTISS
+                        Visible: =!IsBlank(SelectItens)
+                        Width: =Parent.Width * 0.10
+                        X: =20
+                        Y: =143
+                  - TextInputCanvas5_6:
+                      Control: TextInput@0.0.54
+                      Properties:
+                        Height: =30
+                        Value: =SelectItens.id_glosa.NmeTISS
+                        Visible: =!IsBlank(SelectItens)
+                        Width: =Parent.Width * 0.55
+                        X: =(TextInputCanvas5_5.X + TextInputCanvas5_5.Width) + Parent.Width * 0.01
+                        Y: =TextInputCanvas5_5.Y
+                  - TextInputCanvas5_7:
+                      Control: TextInput@0.0.54
+                      Properties:
+                        Value: =SelectItens.QtGlosado
+                        Visible: =!IsBlank(SelectItens)
+                        Width: =Parent.Width * 0.08
+                        X: =(TextInputCanvas5_2.X + TextInputCanvas5_2.Width) + Parent.Width * 0.01
+                        Y: =TextInputCanvas5_2.Y
+                  - TextInputCanvas5_8:
+                      Control: TextInput@0.0.54
+                      Properties:
+                        Value: =Text(SelectItens.VltrGlosado, "$#,##0.00")
+                        Visible: =!IsBlank(SelectItens)
+                        Width: =Parent.Width * 0.10
+                        X: =(TextInputCanvas5_7.X + TextInputCanvas5_7.Width) + Parent.Width * 0.01
+                        Y: =TextInputCanvas5_7.Y
+                  - TextCanvas39:
+                      Control: Text@0.0.51
+                      Properties:
+                        Height: =17
+                        Size: =12
+                        Text: ="Relato do Auditor"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Visible: =!IsBlank(SelectItens)
+                        Weight: ='TextCanvas.Weight'.Bold
+                        Width: =291
+                        X: =46
+                        Y: =IconRelatoAuditor.Y
+                  - IconRelatoAuditor:
+                      Control: Button@0.0.45
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Height: =20
+                        Icon: ="Person"
+                        Layout: ='ButtonCanvas.Layout'.IconOnly
+                        Text: =
+                        Visible: =!IsBlank(SelectItens)
+                        Width: =20
+                        X: =20
+                        Y: =TxtRelatodoauditor.Y - Self.Height
+                  - TextCanvas39_1:
+                      Control: Text@0.0.51
+                      Properties:
+                        Height: =19
+                        Size: =12
+                        Text: ="Cod. Glosa"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Visible: =!IsBlank(SelectItens)
+                        Weight: ='TextCanvas.Weight'.Bold
+                        Width: =147
+                        X: =46
+                        Y: =ButtonCanvas33_1.Y
+                  - ButtonCanvas33_1:
+                      Control: Button@0.0.45
+                      Properties:
+                        Align: =Align.Center
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Height: =20
+                        Icon: ="Eraser"
+                        Layout: ='ButtonCanvas.Layout'.IconOnly
+                        Text: =
+                        Visible: =!IsBlank(SelectItens)
+                        Width: =20
+                        X: =20
+                        Y: =TextInputCanvas5_5.Y - Self.Height
+                  - ButtonCanvas33_2:
+                      Control: Button@0.0.45
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Height: =20
+                        Icon: ="Filter"
+                        Layout: ='ButtonCanvas.Layout'.IconOnly
+                        Text: =
+                        Visible: =!IsBlank(SelectItens)
+                        Width: =20
+                        X: =20
+                        Y: =TextInputCanvas5_1.Y - Self.Height
+                  - TextCanvas39_2:
+                      Control: Text@0.0.51
+                      Properties:
+                        Height: =19
+                        Size: =12
+                        Text: ="Protocolo Auditoria"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Visible: =!IsBlank(SelectItens)
+                        Weight: ='TextCanvas.Weight'.Bold
+                        Width: =147
+                        X: =46
+                        Y: =ButtonCanvas33_2.Y
+                  - TextCanvas39_3:
+                      Control: Text@0.0.51
+                      Properties:
+                        Height: =20
+                        Size: =12
+                        Text: ="Data Auditoria"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Visible: =!IsBlank(SelectItens)
+                        Weight: ='TextCanvas.Weight'.Bold
+                        Width: =117
+                        X: =ButtonCanvas33_3.X + ButtonCanvas33_3.Width + 5
+                        Y: =ButtonCanvas33_3.Y
+                  - ButtonCanvas33_3:
+                      Control: Button@0.0.45
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Height: =20
+                        Icon: ="Calendar"
+                        Layout: ='ButtonCanvas.Layout'.IconOnly
+                        Text: =
+                        Visible: =!IsBlank(SelectItens)
+                        Width: =20
+                        X: =TextInputCanvas5.X
+                        Y: =TextInputCanvas5.Y - Self.Height
+                  - TextCanvas39_4:
+                      Control: Text@0.0.51
+                      Properties:
+                        Height: =20
+                        Size: =12
+                        Text: ="Auditor Responsável"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Visible: =!IsBlank(SelectItens)
+                        Weight: ='TextCanvas.Weight'.Bold
+                        Width: =117
+                        X: =ButtonCanvas33_4.X + ButtonCanvas33_4.Width + 5
+                        Y: =ButtonCanvas33_4.Y
+                  - ButtonCanvas33_4:
+                      Control: Button@0.0.45
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Height: =20
+                        Icon: ="Person"
+                        Layout: ='ButtonCanvas.Layout'.IconOnly
+                        Text: =
+                        Visible: =!IsBlank(SelectItens)
+                        Width: =20
+                        X: =TextInputCanvas5_3.X
+                        Y: =TextInputCanvas5_3.Y - Self.Height
+                  - TextCanvas39_5:
+                      Control: Text@0.0.51
+                      Properties:
+                        Height: =19
+                        Size: =12
+                        Text: ="Descrição da Glosa"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Visible: =!IsBlank(SelectItens)
+                        Weight: ='TextCanvas.Weight'.Bold
+                        Width: =147
+                        X: =ButtonCanvas33_5.X + ButtonCanvas33_5.Width + 5
+                        Y: =ButtonCanvas33_5.Y
+                  - ButtonCanvas33_5:
+                      Control: Button@0.0.45
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Height: =20
+                        Icon: ="Eraser"
+                        Layout: ='ButtonCanvas.Layout'.IconOnly
+                        Text: =
+                        Visible: =!IsBlank(SelectItens)
+                        Width: =20
+                        X: =TextInputCanvas5_6.X
+                        Y: =TextInputCanvas5_6.Y - Self.Height
+                  - ButtonCanvas33_6:
+                      Control: Button@0.0.45
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Height: =20
+                        Icon: ="AppsListDetail"
+                        Layout: ='ButtonCanvas.Layout'.IconOnly
+                        Text: =
+                        Visible: =!IsBlank(SelectItens)
+                        Width: =20
+                        X: =TextInputCanvas5_2.X
+                        Y: =TextInputCanvas5_2.Y - Self.Height
+                  - ButtonCanvas33_7:
+                      Control: Button@0.0.45
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Height: =20
+                        Icon: ="Money"
+                        Layout: ='ButtonCanvas.Layout'.IconOnly
+                        Text: =
+                        Visible: =!IsBlank(SelectItens)
+                        Width: =20
+                        X: =TextInputCanvas5_7.X
+                        Y: =TextInputCanvas5_7.Y - Self.Height
+                  - ButtonCanvas33_8:
+                      Control: Button@0.0.45
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Height: =20
+                        Icon: ="Money"
+                        Layout: ='ButtonCanvas.Layout'.IconOnly
+                        Text: =
+                        Visible: =!IsBlank(SelectItens)
+                        Width: =20
+                        X: =TextInputCanvas5_8.X
+                        Y: =TextInputCanvas5_8.Y - Self.Height
+                  - TextCanvas39_6:
+                      Control: Text@0.0.51
+                      Properties:
+                        Height: =20
+                        Size: =12
+                        Text: ="Tipo de Glosa"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Visible: =!IsBlank(SelectItens)
+                        Weight: ='TextCanvas.Weight'.Bold
+                        Width: =117
+                        X: =ButtonCanvas33_6.X + ButtonCanvas33_6.Width + 5
+                        Y: =ButtonCanvas33_6.Y
+                  - TextCanvas39_7:
+                      Control: Text@0.0.51
+                      Properties:
+                        Height: =20
+                        Size: =12
+                        Text: ="Qtd. Glosada"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Visible: =!IsBlank(SelectItens)
+                        Weight: ='TextCanvas.Weight'.Bold
+                        Width: =117
+                        X: =ButtonCanvas33_7.X + ButtonCanvas33_7.Width + 5
+                        Y: =TextInputCanvas5_7.Y - Self.Height
+                  - TextCanvas39_8:
+                      Control: Text@0.0.51
+                      Properties:
+                        Height: =20
+                        Size: =12
+                        Text: ="Valor Glosado"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Visible: =!IsBlank(SelectItens)
+                        Weight: ='TextCanvas.Weight'.Bold
+                        Width: =117
+                        X: =ButtonCanvas33_8.X + ButtonCanvas33_8.Width + 5
+                        Y: =TextInputCanvas5_8.Y - Self.Height
+                  - TextInputCanvas5_9:
+                      Control: TextInput@0.0.54
+                      Properties:
+                        Height: =30
+                        Value: =LookUp(ColJsonItens As a, a.ChaveGEAP = SelectItens.ChaveGEAP, a.NroServico)
+                        Visible: =!IsBlank(SelectItens)
+                        Width: =Parent.Width * 0.10
+                        X: =20
+                        Y: =27
+                  - TextInputCanvas5_10:
+                      Control: TextInput@0.0.54
+                      Properties:
+                        Height: =30
+                        Value: =LookUp(ColJsonItens As a, a.ChaveGEAP = SelectItens.ChaveGEAP, a.NmeServico)
+                        Visible: =!IsBlank(SelectItens)
+                        Width: =Parent.Width * 0.670
+                        X: =(TextInputCanvas5_9.X + TextInputCanvas5_9.Width) + Parent.Width * 0.01
+                        Y: =TextInputCanvas5_9.Y
+                  - TextInputCanvas5_11:
+                      Control: TextInput@0.0.54
+                      Properties:
+                        Value: =LookUp(ColJsonItens As a, a.ChaveGEAP = SelectItens.ChaveGEAP, a.QtdServico)
+                        Visible: =!IsBlank(SelectItens)
+                        Width: =Parent.Width * 0.08
+                        X: =(TextInputCanvas5_10.X + TextInputCanvas5_10.Width)+ Parent.Width * 0.01
+                        Y: =TextInputCanvas5_10.Y
+                  - TextInputCanvas5_12:
+                      Control: TextInput@0.0.54
+                      Properties:
+                        Value: =Text(LookUp(ColJsonItens As a, a.ChaveGEAP = SelectItens.ChaveGEAP, a.VlrCalculado), "$#,##0.00")
+                        Visible: =!IsBlank(SelectItens)
+                        Width: =Parent.Width * 0.10
+                        X: =(TextInputCanvas5_11.X + TextInputCanvas5_11.Width) + Parent.Width * 0.01
+                        Y: =TextInputCanvas5_11.Y
+                  - ButtonCanvas33_9:
+                      Control: Button@0.0.45
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Height: =20
+                        Icon: ="Link"
+                        Layout: ='ButtonCanvas.Layout'.IconOnly
+                        Text: =
+                        Visible: =!IsBlank(SelectItens)
+                        Width: =20
+                        X: =20
+                        Y: =TextInputCanvas5_9.Y - Self.Height
+                  - TextCanvas39_9:
+                      Control: Text@0.0.51
+                      Properties:
+                        Height: =19
+                        Size: =12
+                        Text: ="Nro. Serviço"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Visible: =!IsBlank(SelectItens)
+                        Weight: ='TextCanvas.Weight'.Bold
+                        Width: =90
+                        X: =48
+                        Y: =ButtonCanvas33_9.Y
+                  - ButtonCanvas33_10:
+                      Control: Button@0.0.45
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Height: =20
+                        Icon: ="Link"
+                        Layout: ='ButtonCanvas.Layout'.IconOnly
+                        Text: =
+                        Visible: =!IsBlank(SelectItens)
+                        Width: =20
+                        X: =TextInputCanvas5_10.X
+                        Y: =TextInputCanvas5_10.Y - Self.Height
+                  - TextCanvas39_10:
+                      Control: Text@0.0.51
+                      Properties:
+                        Height: =19
+                        Size: =12
+                        Text: ="Nome do Serviço"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Visible: =!IsBlank(SelectItens)
+                        Weight: ='TextCanvas.Weight'.Bold
+                        Width: =157
+                        X: =ButtonCanvas33_10.X + ButtonCanvas33_10.Width + 5
+                        Y: =ButtonCanvas33_10.Y
+                  - ButtonCanvas33_11:
+                      Control: Button@0.0.45
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Height: =20
+                        Icon: ="Money"
+                        Layout: ='ButtonCanvas.Layout'.IconOnly
+                        Text: =
+                        Visible: =!IsBlank(SelectItens)
+                        Width: =20
+                        X: =TextInputCanvas5_11.X
+                        Y: =TextInputCanvas5_11.Y - Self.Height
+                  - TextCanvas39_11:
+                      Control: Text@0.0.51
+                      Properties:
+                        Height: =20
+                        Size: =12
+                        Text: ="Quantidade"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Visible: =!IsBlank(SelectItens)
+                        Weight: ='TextCanvas.Weight'.Bold
+                        Width: =75
+                        X: =ButtonCanvas33_11.X + ButtonCanvas33_11.Width + 5
+                        Y: =ButtonCanvas33_11.Y
+                  - ButtonCanvas33_12:
+                      Control: Button@0.0.45
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Height: =20
+                        Icon: ="Money"
+                        Layout: ='ButtonCanvas.Layout'.IconOnly
+                        Text: =
+                        Visible: =!IsBlank(SelectItens)
+                        Width: =20
+                        X: =TextInputCanvas5_12.X
+                        Y: =TextInputCanvas5_12.Y - Self.Height
+                  - TextCanvas39_12:
+                      Control: Text@0.0.51
+                      Properties:
+                        Height: =20
+                        Size: =12
+                        Text: ="Valor"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Visible: =!IsBlank(SelectItens)
+                        Weight: ='TextCanvas.Weight'.Bold
+                        Width: =75
+                        X: =ButtonCanvas33_12.X + ButtonCanvas33_12.Width + 5
+                        Y: =ButtonCanvas33_12.Y
+                  - Menssagem_1:
+                      Control: GroupContainer@1.3.0
+                      Variant: ManualLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Height: =124
+                        Visible: =IsBlank(SelectItens)
+                        Width: =157
+                        X: =Parent.Width/2 - Self.Width/2
+                        Y: =Parent.Height/2 - Self.Height/2
+                      Children:
+                        - Image9_1:
+                            Control: Image@2.2.3
+                            Properties:
+                              Height: =41
+                              Image: ='icons8-letras-miúdas'
+                              Width: =30
+                              X: =63
+                              Y: =17
+                        - TextCanvas43_1:
+                            Control: Text@0.0.51
+                            Properties:
+                              Align: ='TextCanvas.Align'.Center
+                              Height: =47
+                              Text: ="Nenhuma auditoria selecionada..."
+                              VerticalAlign: =VerticalAlign.Middle
+                              Weight: ='TextCanvas.Weight'.Bold
+                              Width: =138
+                              X: =9
+                              Y: =62
+            - Container37_1:
+                Control: GroupContainer@1.3.0
+                Variant: ManualLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: =95
+                  Width: =181
+                  X: =Container37.X + Container37.Width + 20
+                  Y: =9
+                Children:
+                  - TextCanvas42_1:
+                      Control: Text@0.0.51
+                      Properties:
+                        Align: ='TextCanvas.Align'.Center
+                        Height: =75
+                        Size: =30
+                        Text: =CountRows(Filter(Gallery12.AllItems, TipoGlosa = "Glosa Integral"))
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =177
+                        X: =4
+                        Y: =20
+                  - Container40_1:
+                      Control: GroupContainer@1.3.0
+                      Variant: ManualLayout
+                      Properties:
+                        Fill: =RGBA(220, 53, 69, 1)
+                        Height: =20
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: |
+                          =0
+                        Width: =181
+                      Children:
+                        - TextCanvas44_1:
+                            Control: Text@0.0.51
+                            Properties:
+                              Align: ='TextCanvas.Align'.Center
+                              FontColor: =RGBA(255, 255, 255, 1)
+                              Height: =20
+                              Text: ="Glosa Integral"
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =181
+            - Container37_2:
+                Control: GroupContainer@1.3.0
+                Variant: ManualLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: =95
+                  Width: =181
+                  X: =Container37_1.X + Container37_1.Width + 20
+                  Y: =9
+                Children:
+                  - TextCanvas42_2:
+                      Control: Text@0.0.51
+                      Properties:
+                        Align: ='TextCanvas.Align'.Center
+                        Height: =75
+                        Size: =30
+                        Text: =CountRows(Filter(Gallery12.AllItems, TipoGlosa = "Glosa Parcial"))
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =177
+                        X: =4
+                        Y: =20
+                  - Container40_2:
+                      Control: GroupContainer@1.3.0
+                      Variant: ManualLayout
+                      Properties:
+                        Fill: =RGBA(255, 193, 7, 1)
+                        Height: =20
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: |
+                          =0
+                        Width: =181
+                      Children:
+                        - TextCanvas44_2:
+                            Control: Text@0.0.51
+                            Properties:
+                              Align: ='TextCanvas.Align'.Center
+                              FontColor: =RGBA(255, 255, 255, 1)
+                              Height: =20
+                              Text: ="Glosa Parcial"
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =181
+            - Contagem:
+                Control: GroupContainer@1.3.0
+                Variant: ManualLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: =95
+                  Width: =181
+                  X: =Container37_2.X + Container37_2.Width + 20
+                  Y: =9
+                Children:
+                  - TextCanvas42_3:
+                      Control: Text@0.0.51
+                      Properties:
+                        Align: ='TextCanvas.Align'.Center
+                        Height: =75
+                        Size: =30
+                        Text: =CountRows(Filter(Gallery12.AllItems, TipoGlosa = "Sem Glosa"))
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =177
+                        X: =4
+                        Y: =20
+                  - Container40_3:
+                      Control: GroupContainer@1.3.0
+                      Variant: ManualLayout
+                      Properties:
+                        Fill: =RGBA(40, 167, 69, 1)
+                        Height: =20
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: |
+                          =0
+                        Width: =181
+                      Children:
+                        - TextCanvas44_3:
+                            Control: Text@0.0.51
+                            Properties:
+                              Align: ='TextCanvas.Align'.Center
+                              FontColor: =RGBA(255, 255, 255, 1)
+                              Height: =20
+                              Text: ="Sem Glosa"
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =181
+            - Container37_4:
+                Control: GroupContainer@1.3.0
+                Variant: ManualLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: =95
+                  Width: =181
+                  X: =Contagem.X + Contagem.Width + 20
+                  Y: =9
+                Children:
+                  - TextCanvas42_4:
+                      Control: Text@0.0.51
+                      Properties:
+                        Align: ='TextCanvas.Align'.Center
+                        Height: =75
+                        Size: =30
+                        Text: |-
+                          =If(
+                              Sum(Gallery7.AllItems, VlrCalculado) = 0,
+                              "0%",
+                              Round(
+                                  (Sum(Gallery12.AllItems, VltrGlosado) / 
+                                   Sum(Gallery7.AllItems, VlrCalculado)) * 100, 
+                                  2
+                              ) & "%"
+                          )
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =177
+                        X: =4
+                        Y: =20
+                  - Container40_4:
+                      Control: GroupContainer@1.3.0
+                      Variant: ManualLayout
+                      Properties:
+                        Fill: =RGBA(0, 0, 0, 1)
+                        Height: =20
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: |
+                          =0
+                        Width: =181
+                      Children:
+                        - TextCanvas44_4:
+                            Control: Text@0.0.51
+                            Properties:
+                              Align: ='TextCanvas.Align'.Center
+                              FontColor: =RGBA(255, 255, 255, 1)
+                              Height: =20
+                              Text: ="Porcentagem de Glosa"
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =181
+            - Container37_6:
+                Control: GroupContainer@1.3.0
+                Variant: ManualLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: =95
+                  Width: =270
+                  X: =Container37_4.X + Container37_4.Width + 20
+                  Y: =9
+                Children:
+                  - TextCanvas42_5:
+                      Control: Text@0.0.51
+                      Properties:
+                        Align: ='TextCanvas.Align'.Center
+                        Height: =75
+                        Size: =30
+                        Text: |+
+                          =If(
+                              IsBlank(Sum(Gallery12.AllItems, VltrGlosado)) || Sum(Gallery12.AllItems, VltrGlosado) = 0,
+                              "R$ 0,00",
+                              Text(Sum(Gallery12.AllItems, VltrGlosado), "$ #,##0.00")
+                          )
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =266
+                        X: =4
+                        Y: =20
+                  - Container40_5:
+                      Control: GroupContainer@1.3.0
+                      Variant: ManualLayout
+                      Properties:
+                        Fill: =RGBA(0, 0, 0, 1)
+                        Height: =20
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: |
+                          =0
+                        Width: =270
+                      Children:
+                        - TextCanvas44_5:
+                            Control: Text@0.0.51
+                            Properties:
+                              Align: ='TextCanvas.Align'.Center
+                              FontColor: =RGBA(255, 255, 255, 1)
+                              Height: =20
+                              Text: ="Valor Glosado"
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =270
+            - Gallery12:
+                Control: Gallery@2.15.0
+                Variant: Vertical
+                Properties:
+                  BorderStyle: =BorderStyle.None
+                  Height: =Selecao.Y - TextCanvas27.Y - 30
+                  Items: =Filter(GP01_auditoria As a, a.id_guiadistribuida.NroGSP = SelectGuia.NroGSP)
+                  TemplateSize: =48
+                  Transition: =Transition.Push
+                  Width: =Parent.Width
+                  WrapCount: =Round(Container5_3.Width/600,0)
+                  Y: =TextCanvas27.Y + TextCanvas27.Height
+                Children:
+                  - Container35:
+                      Control: GroupContainer@1.3.0
+                      Variant: ManualLayout
+                      Properties:
+                        Fill: |-
+                          =If(
+                              ThisItem.IsSelected,
+                              RGBA(173, 216, 230, 0.3),   // Azul pastel
+                              RGBA(255, 255, 255, 1)    
+                          )
+                        Height: =48
+                        Width: =(Parent.Width/Round(Container5_3.Width/600,0))-20
+                        X: =4
+                      Children:
+                        - TextCanvas34:
+                            Control: Text@0.0.51
+                            Properties:
+                              Height: =48
+                              Text: ="#"&ThisItem.PK_auditoria
+                              VerticalAlign: =VerticalAlign.Middle
+                              Weight: ='TextCanvas.Weight'.Bold
+                              Width: =45
+                              X: =18
+                        - TextCanvas34_3:
+                            Control: Text@0.0.51
+                            Properties:
+                              Align: ='TextCanvas.Align'.End
+                              Height: =48
+                              Size: =20
+                              Text: |-
+                                =With(
+                                    {
+                                        vlrCalc: Coalesce(
+                                            LookUp(
+                                                ColJsonItens, 
+                                                ChaveGEAP = SelectItens.ChaveGEAP
+                                            ).VlrCalculado,
+                                            0
+                                        )
+                                    },
+                                    If(
+                                        vlrCalc = 0,
+                                        "0%",
+                                        Round((ThisItem.VltrGlosado / vlrCalc) * 100, 2) & "%"
+                                    )
+                                )
+                              VerticalAlign: =VerticalAlign.Middle
+                              Weight: ='TextCanvas.Weight'.Bold
+                              Width: =74
+                              X: =ButtonCanvas34.X - Self.Width - 10
+                              Y: =
+                        - TextCanvas34_7:
+                            Control: Text@0.0.51
+                            Properties:
+                              Height: =48
+                              Text: =LookUp(ColJsonItens As a, a.ChaveGEAP = ThisItem.ChaveGEAP, a.NroServico)&" - "&LookUp(ColJsonItens As a, a.ChaveGEAP = ThisItem.ChaveGEAP, a.NmeServico)
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =475
+                              X: =64
+                        - Container39:
+                            Control: GroupContainer@1.3.0
+                            Variant: ManualLayout
+                            Properties:
+                              Fill: |-
+                                =Switch(
+                                    ThisItem.TipoGlosa,
+                                    "Glosa Parcial", RGBA(255, 193, 7, 1),        // Amarelo/Laranja - Atenção
+                                    "Glosa Integral", RGBA(220, 53, 69, 1),       // Vermelho - Crítico  
+                                    "Sem Glosa", RGBA(40, 167, 69, 1)             // Verde - Sucesso
+                                )
+                              Height: =48
+                              RadiusBottomRight: =0
+                              RadiusTopRight: =0
+                              Width: =12
+                        - TextCanvas48:
+                            Control: Text@0.0.51
+                            Properties:
+                              Align: ='TextCanvas.Align'.Center
+                              Height: =17
+                              Size: =8
+                              Text: ="Reverter"
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =36
+                              X: =(Parent.Width - Self.Height) - 22
+                              Y: =30
+                        - ButtonCanvas32:
+                            Control: Button@0.0.45
+                            Properties:
+                              Appearance: ='ButtonCanvas.Appearance'.Transparent
+                              Height: =48
+                              OnSelect: =Set(SelectItens, ThisItem)
+                              Text: =
+                              Width: =Parent.Width
+                        - ButtonCanvas34:
+                            Control: Button@0.0.45
+                            Properties:
+                              Appearance: ='ButtonCanvas.Appearance'.Secondary
+                              Height: =25
+                              Icon: ="ArrowReset"
+                              Layout: ='ButtonCanvas.Layout'.IconOnly
+                              OnSelect: =RemoveIf(GP01_auditoria As a, a.PK_auditoria = ThisItem.PK_auditoria); Notify("Auditoria revertida com sucesso!",NotificationType.Success, 1000)
+                              Width: =28
+                              X: =(Parent.Width - Self.Height) - 10
+                              Y: =6
+            - TextCanvas27:
+                Control: Text@0.0.51
+                Properties:
+                  Height: =20
+                  Text: ="Relação de Itens Auditados"
+                  VerticalAlign: =VerticalAlign.Middle
+                  Weight: ='TextCanvas.Weight'.Bold
+                  Width: =394
+                  X: =12
+                  Y: =Container37.Height + Self.Height
+            - Menssagem:
+                Control: GroupContainer@1.3.0
+                Variant: ManualLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: =124
+                  Visible: =CountRows(Gallery12.AllItems) = 0
+                  Width: =157
+                  X: =Parent.Width/2 - Self.Width/2
+                  Y: =Parent.Height/3 - Self.Height/3
+                Children:
+                  - Image9:
+                      Control: Image@2.2.3
+                      Properties:
+                        Height: =41
+                        Image: ='icons8-letras-miúdas'
+                        Width: =30
+                        X: =63
+                        Y: =17
+                  - TextCanvas43:
+                      Control: Text@0.0.51
+                      Properties:
+                        Align: ='TextCanvas.Align'.Center
+                        Height: =47
+                        Text: ="Nenhuma auditoria realizada..."
+                        VerticalAlign: =VerticalAlign.Middle
+                        Weight: ='TextCanvas.Weight'.Bold
+                        Width: =138
+                        X: =9
+                        Y: =62
+      - Menu_9:
+          Control: CanvasComponent
+          ComponentName: Menu
+          Properties:
+            Height: =346
+            Itens: |-
+              =[{Texto: "Início", Icon: "Home"},{Texto: "Auditorias", Icon: "DocumentBulletList"},{Texto: "Cadastro", Icon: "Person"},{Texto: "Guias", Icon: "DocumentAdd"}]
+            Width: =61
+            Y: =45

@@ -1,0 +1,284 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  TelaLogin:
+    Properties:
+      BackgroundImage: ='images (1)'
+      Fill: =RGBA(196, 196, 196, 1)
+      ImagePosition: =ImagePosition.Fill
+      OnVisible: |+
+        =Concurrent(
+        UpdateIf(GP14_login As a, a.id_auditores.Login = First(Split(User().Email,"@")).Value, {TentativasLogin:0}),
+        UpdateIf(GP14_login As a, a.id_auditores.Login = First(Split(User().Email,"@")).Value, {TempoBloqueio: Blank()}),
+        Reset(Login),
+        Set(
+            VarAuditor,
+            LookUp(
+                GP02_auditores,
+                Login = First(
+                    Split(
+                        User().Email,
+                        "@"
+                    )
+                ).Value
+            )
+        )
+        );
+
+        Defaulttitle.BuscarGuia(Concat(
+            Distinct(
+                Filter(
+                    GP03_guiasdistribuidas As a, 
+                    VarAuditor.PK_auditores = a.id_auditores.PK_auditores
+                ),
+                NroGSP
+            ),
+            Value,
+            ","
+        )).itens
+
+    Children:
+      - Container19:
+          Control: GroupContainer@1.3.0
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.ExtraBold
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =277
+            Width: =343
+            X: =Parent.Width/2 - Self.Width / 2
+            Y: =Parent.Height/2 - Self.Height / 2
+          Children:
+            - Image7:
+                Control: Image@2.2.3
+                Properties:
+                  Height: =58
+                  Image: ='image-removebg-preview (2)'
+                  Width: =135
+                  X: =104
+                  Y: =13
+            - Senha:
+                Control: TextInput@0.0.54
+                Properties:
+                  Appearance: ='TextInputCanvas.Appearance'.FilledDarker
+                  BorderRadius: =5
+                  TriggerOutput: ='TextInputCanvas.TriggerOutput'.Delayed
+                  Type: ='TextInputCanvas.Type'.Password
+                  Width: =291
+                  X: =26
+                  Y: =169
+            - Login:
+                Control: TextInput@0.0.54
+                Properties:
+                  BorderRadius: =5
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =1
+                  DisplayMode: =DisplayMode.View
+                  Height: =31
+                  Value: =First(Split(User().Email,"@")).Value
+                  Width: =291
+                  X: =26
+                  Y: =104
+            - ButtonCanvas15:
+                Control: Button@0.0.45
+                Properties:
+                  Height: =33
+                  Icon: =
+                  Layout: ='ButtonCanvas.Layout'.IconAfter
+                  OnSelect: |-
+                    =Set(LoginUsuario, LookUp(GP14_login, First(Split(User().Email,"@")).Value = id_auditores.Login));
+
+                    If(
+                        IsBlank(Senha.Value), 
+                            Notify("Por favor, preencha a sua senha!", NotificationType.Information, 2000),
+                        If(
+                            Value(LookUp(GP14_login As b, b.PK_login = LoginUsuario.PK_login, b.TentativasLogin)) < 5 || 
+                            DateValue(LookUp(GP14_login As b, b.PK_login = LoginUsuario.PK_login, b.TempoBloqueio)) < Now(),
+                            If(
+                                LoginUsuario.senha <> Senha.Value,
+                                Concurrent(
+                                    Notify("A sua senha está incorreta", NotificationType.Information, 2000),
+                                    UpdateIf(GP14_login As a, a.PK_login = LoginUsuario.PK_login, {TentativasLogin:(LoginUsuario.TentativasLogin)+1}),
+                                    If(
+                                        Value(LookUp(GP14_login As b, b.PK_login = LoginUsuario.PK_login, b.TentativasLogin)) > 4, 
+                                        UpdateIf(GP14_login As a, a.PK_login = LoginUsuario.PK_login, {TempoBloqueio: DateAdd(Now(), 5, TimeUnit.Minutes)})
+                                    )
+                                ),
+                                Navigate(TelaInicio, ScreenTransition.Fade), UpdateIf(GP14_login As a, a.PK_login = LoginUsuario.PK_login, {DtaUltimoLogin:Now()})
+                            )
+                        )
+                    )
+                  Text: ="Acessar"
+                  Width: =291
+                  X: =26
+                  Y: =228
+            - TextCanvas20:
+                Control: Text@0.0.51
+                Properties:
+                  Height: =22
+                  Text: ="Login"
+                  VerticalAlign: =VerticalAlign.Bottom
+                  Weight: ='TextCanvas.Weight'.Bold
+                  X: =26
+                  Y: =82
+            - TextCanvas20_1:
+                Control: Text@0.0.51
+                Properties:
+                  Height: =22
+                  Text: ="Senha"
+                  VerticalAlign: =VerticalAlign.Bottom
+                  Weight: ='TextCanvas.Weight'.Bold
+                  X: =26
+                  Y: =147
+            - InfoButtonCanvas1:
+                Control: InfoButton@0.0.32
+                Properties:
+                  Content: ="A sua senha foi disponibilizada no e-mail cadastrado."
+                  Height: =23
+                  Width: =26
+                  X: =313
+                  Y: =6
+      - ButtonCanvas26:
+          Control: Button@0.0.45
+          Properties:
+            Appearance: ='ButtonCanvas.Appearance'.Transparent
+            FontColor: =RGBA(255, 255, 255, 1)
+            Height: =27
+            IconStyle: ='ButtonCanvas.IconStyle'.Filled
+            OnSelect: |+
+              =
+
+              Set(VarAcesso, RandBetween(1,99));
+
+              Set(varEmailAuditor, 
+                  LookUp(GP02_auditores, 
+                      Login = First(Split(User().Email,"@")).Value, 
+                      Email
+                  )
+              );
+
+
+
+              Patch(
+                  GP14_login, LookUp(GP14_login As a, a.id_auditores.Login = LookUp(GP02_auditores, Login = First(Split(User().Email,"@")).Value, Login)),
+                  {
+                      CodBloqueio: VarAcesso
+
+                  }
+              );
+              Office365Outlook.SendEmailV2(
+                  varEmailAuditor,
+                  "Código de Verificação - Sistema",
+                  "Olá," & Char(10) & Char(10) & 
+                  "Seu código de verificação é: " & VarAcesso & Char(10) & Char(10) &
+                  "Este código expira em 10 minutos." & Char(10) & Char(10) &
+                  "Atenciosamente," & Char(10) &
+                  "Sistema de Auditoria"
+              )
+              ;
+
+              UpdateContext({VarBloqueio: true})
+
+
+            Text: ="Perdeu a senha?"
+            Width: =143
+            X: =Parent.Width/2 - Self.Width / 2
+            Y: =Container19.Y + Container19.Height + 10
+      - Container25:
+          Control: GroupContainer@1.3.0
+          Variant: ManualLayout
+          Properties:
+            Fill: =RGBA(0, 0, 0, 0.8)
+            Height: =Parent.Height
+            Visible: =VarBloqueio
+            Width: =Parent.Width
+            X: =Parent.Width/2 - Self.Width / 2
+          Children:
+            - Container26:
+                Control: GroupContainer@1.3.0
+                Variant: ManualLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: =356
+                  Width: =339
+                  X: =Parent.Width/2 - Self.Width / 2
+                  Y: =184
+                Children:
+                  - Container27_1:
+                      Control: GroupContainer@1.3.0
+                      Variant: ManualLayout
+                      Properties:
+                        DropShadow: =DropShadow.Regular
+                        Height: =142
+                        Width: =126
+                        X: =112
+                        Y: =118
+                      Children:
+                        - CodBlqueioValue:
+                            Control: NumberInput@2.9.12
+                            Properties:
+                              Align: =Align.Center
+                              FontSize: =60
+                              Height: =142
+                              Precision: ='NumberInput.Precision'.'0'
+                              Step: =0
+                              Width: =126
+                  - TextCanvas26:
+                      Control: Text@0.0.51
+                      Properties:
+                        Align: ='TextCanvas.Align'.Center
+                        Height: =73
+                        Size: =16
+                        Text: |-
+                          ="Insira o código recebido no e-mail
+                          " & LookUp(GP02_auditores, Login = First(Split(User().Email,"@")).Value, Email)
+                        VerticalAlign: =VerticalAlign.Middle
+                        Weight: ='TextCanvas.Weight'.Bold
+                        Width: =335
+                        X: =4
+                        Y: =30
+                  - ButtonCanvas18:
+                      Control: Button@0.0.45
+                      Properties:
+                        Height: =35
+                        Icon: ="Eraser"
+                        Layout: ='ButtonCanvas.Layout'.IconAfter
+                        OnSelect: |+
+                          =If(
+                              Value(LookUp(GP14_login As a, a.id_auditores.Login = LoginUsuario.id_auditores.Login, a.CodBloqueio)) = CodBlqueioValue.Value && !IsBlank(CodBlqueioValue) ,
+                              Concurrent(
+                              Patch(GP14_login, 
+                                  LookUp(GP14_login As a, a.id_auditores.Login = LookUp(GP02_auditores, Login = First(Split(User().Email,"@")).Value, Login)), 
+                                  {
+                                      senha: Left(LookUp(GP02_auditores, Login = First(Split(User().Email,"@")).Value, CPF), 5),
+                                      TempoBloqueio: Blank(),
+                                      TentativasLogin: 0
+                                  }
+                              ),
+                              Notify("Senha resetada com sucesso! Para acessar, informe os 5 primeiro digitos do seu CPF", NotificationType.Error, 2000)),
+
+
+                          Notify("O código não corresponde ao valor enviado ao seu e-mail.", NotificationType.Error, 2000)
+
+                          );UpdateContext({VarBloqueio: false}); Reset(CodBlqueioValue)
+                        Text: ="Resetar Senha"
+                        Width: =232
+                        X: =59
+                        Y: =284
+                  - ButtonCanvas19:
+                      Control: Button@0.0.45
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Height: =30
+                        Icon: ="Dismiss"
+                        OnSelect: |-
+                          =UpdateContext({VarBloqueio: false}); Reset(CodBlqueioValue)
+                        Text: =
+                        Width: =28
+                        X: =310

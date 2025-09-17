@@ -1,0 +1,1583 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  TelaCadastro:
+    Properties:
+      Fill: =RGBA(214, 221, 224, 1)
+    Children:
+      - ImgLogo_1:
+          Control: Image@2.2.3
+          Properties:
+            Height: =34
+            Image: ='image-removebg-preview (2)'
+            Width: =108
+            X: =12
+            Y: =5
+      - ImgUsuario_1:
+          Control: Image@2.2.3
+          Properties:
+            Height: =34
+            Image: =User().Image
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Width: =37.79
+            X: =Parent.Width - 45
+            Y: =5
+      - ContGaleria_1:
+          Control: GroupContainer@1.3.0
+          Variant: ManualLayout
+          Properties:
+            Fill: =RGBA(0, 0, 0, 0.09)
+            Height: =Parent.Height - 45
+            Width: =Parent.Width - 60
+            X: =61.13
+            Y: =45
+          Children:
+            - Container2:
+                Control: GroupContainer@1.3.0
+                Variant: ManualLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: =Parent.Height - 110
+                  Width: =396
+                  X: =10
+                  Y: =96
+                Children:
+                  - Gallery1:
+                      Control: Gallery@2.15.0
+                      Variant: Vertical
+                      Properties:
+                        BorderStyle: =BorderStyle.None
+                        Default: =SelectFuncionario
+                        Height: =Parent.Height - Self.Y
+                        Items: |-
+                          =With(
+                              {
+                                  dados: GP02_auditores,
+                                  EmpresaFiltro: If(IsBlank(ComboboxCanvas7.Selected), "Todos", ComboboxCanvas7.Selected.Value),
+                                  emailFiltro: Trim(Lower(TextInputCanvas16.Value)),
+                                  SituacaoFiltro: If(IsBlank(ComboboxCanvas7_1.Selected), "Todos", ComboboxCanvas7_1.Selected.Value)
+                              },
+                              Sort(
+                                  Filter(
+                                      dados,
+                                      (EmpresaFiltro = "Todos" || id_empresa.NmeEmpresa = EmpresaFiltro) &&
+                                      (IsBlank(emailFiltro) || emailFiltro in Lower(Email)) &&
+                                      (
+                                          SituacaoFiltro = "Todos" ||
+                                          Situacao = SituacaoFiltro
+                                      )
+                                  ),
+                                  NomeAuditor, SortOrder.Ascending
+                              )
+                          )
+                        TemplateSize: =81
+                        Width: =396
+                        Y: =38
+                      Children:
+                        - Container3:
+                            Control: GroupContainer@1.3.0
+                            Variant: ManualLayout
+                            Properties:
+                              BorderColor: =If(ThisItem.IsSelected, RGBA(59, 130, 246, 0.3), Color.Transparent)
+                              DropShadow: =DropShadow.Regular
+                              Fill: =If(ThisItem.IsSelected, RGBA(248, 250, 252, 1), Color.White)
+                              Height: =73
+                              Width: =369
+                              X: =8
+                            Children:
+                              - ButtonCanvas2:
+                                  Control: Button@0.0.45
+                                  Properties:
+                                    BasePaletteColor: =RGBA(141, 229, 250, 1)
+                                    Height: =40
+                                    Icon: ="ChevronRight"
+                                    Layout: ='ButtonCanvas.Layout'.IconOnly
+                                    OnSelect: =Set(SelectFuncionario, ThisItem); ViewForm(Form1)
+                                    Width: =26
+                                    X: =336
+                                    Y: =15
+                              - TextCanvas1:
+                                  Control: Text@0.0.51
+                                  Properties:
+                                    Height: =25
+                                    Text: =ThisItem.NomeAuditor
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    Weight: ='TextCanvas.Weight'.Bold
+                                    Width: =287
+                                    X: =49
+                                    Y: =4
+                              - TextCanvas1_1:
+                                  Control: Text@0.0.51
+                                  Properties:
+                                    Height: =19
+                                    Size: =12
+                                    Text: =ThisItem.Classificacao
+                                    Weight: ='TextCanvas.Weight'.Medium
+                                    Width: =287
+                                    X: =49
+                                    Y: =48
+                              - TextCanvas1_2:
+                                  Control: Text@0.0.51
+                                  Properties:
+                                    Height: =19
+                                    Size: =12
+                                    Text: =ThisItem.id_empresa.NmeEmpresa
+                                    Weight: ='TextCanvas.Weight'.Medium
+                                    Width: =287
+                                    X: =49
+                                    Y: =29
+                              - TextCanvas1_3:
+                                  Control: Text@0.0.51
+                                  Properties:
+                                    Height: =19
+                                    Size: =12
+                                    Text: ="#"&ThisItem.PK_auditores
+                                    Weight: ='TextCanvas.Weight'.Medium
+                                    Width: =32
+                                    X: =17
+                                    Y: =25
+                              - Container1:
+                                  Control: GroupContainer@1.3.0
+                                  Variant: ManualLayout
+                                  Properties:
+                                    Fill: =If(ThisItem.Situacao = "Inativo", Color.Gray, Color.DarkGreen)
+                                    Height: =73
+                                    RadiusBottomRight: =0
+                                    RadiusTopRight: =0
+                                    Width: =10
+                              - ButtonCanvas1:
+                                  Control: Button@0.0.45
+                                  Properties:
+                                    Appearance: ='ButtonCanvas.Appearance'.Transparent
+                                    Height: =30
+                                    Icon: =If(ThisItem.Situacao = "Ativo",  "Eraser", "ArrowSync")
+                                    Layout: ='ButtonCanvas.Layout'.IconOnly
+                                    OnSelect: |-
+                                      =UpdateIf(
+                                          GP02_auditores,
+                                          PK_auditores = ThisItem.PK_auditores,
+                                          {Situacao: If(Situacao = "Ativo", "Inativo", "Ativo")}
+                                      );
+
+                                      Notify("Situação do cadastro atualizada!", NotificationType.Success, 2000)
+                                    Width: =22
+                                    X: =301
+                                    Y: =18
+                              - TextCanvas2:
+                                  Control: Text@0.0.51
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.Center
+                                    Height: =15
+                                    Size: =8
+                                    Text: =If(ThisItem.Situacao = "Inativo", "Ativar", "Inativar")
+                                    Width: =47
+                                    X: =289
+                                    Y: =40
+                  - TextCanvas24_12:
+                      Control: Text@0.0.51
+                      Properties:
+                        Height: =19
+                        Size: =12
+                        Text: |-
+                          ="Lista de auditores cadastrados"&" - Total de registros: "&CountRows(Gallery1.AllItems)
+                        Weight: ='TextCanvas.Weight'.Bold
+                        Width: =331
+                        X: =10
+                        Y: =8
+                  - TextCanvas2_1:
+                      Control: Text@0.0.51
+                      Properties:
+                        Align: ='TextCanvas.Align'.Center
+                        Height: =15
+                        Size: =8
+                        Text: ="Novo"
+                        Width: =47
+                        X: =345
+                        Y: =23
+                  - ButtonCanvas3:
+                      Control: Button@0.0.45
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Height: =27
+                        Icon: ="PeopleAdd"
+                        IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                        Layout: ='ButtonCanvas.Layout'.IconOnly
+                        OnSelect: =ResetForm(Form1); Reset(DataCardValue21); Clear(colDadosExtraidos); NewForm(Form1)
+                        Width: =36
+                        X: =350
+            - Container2_1:
+                Control: GroupContainer@1.3.0
+                Variant: ManualLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: =Parent.Height - 110
+                  Width: =Parent.Width - 428
+                  X: =417
+                  Y: =96
+                Children:
+                  - Form1:
+                      Control: Form@2.4.4
+                      Layout: Vertical
+                      Properties:
+                        BorderStyle: =BorderStyle.None
+                        DataSource: =GP02_auditores
+                        Height: =362
+                        Item: =Gallery1.Selected
+                        NumberOfColumns: =1
+                        OnFailure: =Notify("Ocorreu algum problema, verifique os campos e tente novamente!", NotificationType.Error,2000)
+                        OnSuccess: =Notify("Registro realizado com sucesso!", NotificationType.Success,2000)
+                        SnapToColumns: =false
+                        Width: =Parent.Width -25
+                        X: =15
+                        Y: =39
+                      Children:
+                        - NomeAuditor_DataCard1:
+                            Control: TypedDataCard@1.0.7
+                            Variant: TextualEdit
+                            Properties:
+                              DataField: ="cr959_nomeauditor"
+                              Default: =ThisItem.NomeAuditor
+                              DisplayName: =DataSourceInfo([@GP02_auditores],DataSourceInfo.DisplayName,NomeAuditor)
+                              MaxLength: =DataSourceInfo([@GP02_auditores], DataSourceInfo.MaxLength, NomeAuditor)
+                              Required: =true
+                              Update: =DataCardValue1.Value
+                              Width: =Parent.Width - CPF_DataCard1.Width
+                              X: =0
+                              Y: =0
+                            Children:
+                              - DataCardKey1:
+                                  Control: Text@0.0.51
+                                  MetadataKey: FieldName
+                                  Properties:
+                                    Height: =26
+                                    Text: ="Nome do Auditor"
+                                    Weight: ='TextCanvas.Weight'.Semibold
+                                    Width: =499
+                                    Wrap: =false
+                                    X: =50
+                                    Y: =10
+                              - DataCardValue1:
+                                  Control: TextInput@0.0.54
+                                  MetadataKey: FieldValue
+                                  Properties:
+                                    AccessibleLabel: =Parent.DisplayName
+                                    Appearance: ='TextInputCanvas.Appearance'.FilledDarker
+                                    BorderColor: |-
+                                      =Switch(
+                                          Parent.DisplayMode,
+                                          DisplayMode.Edit, Color.CadetBlue,
+                                          DisplayMode.View, Color.Transparent,
+                                          DisplayMode.Disabled, Color.Black
+                                      )
+                                    DisplayMode: =Parent.DisplayMode
+                                    FontWeight: =FontWeight.Bold
+                                    Mode: ='TextInputCanvas.Mode'.SingleLine
+                                    Required: =Parent.Required
+                                    TriggerOutput: ='TextInputCanvas.TriggerOutput'.Delayed
+                                    ValidationState: =If(IsBlank(Parent.Error), "None", "Error")
+                                    Value: |-
+                                      =Switch(
+                                          Form1.Mode,
+                                          FormMode.Edit,Parent.Default,
+                                          FormMode.View, Parent.Default,
+                                          FormMode.New, First(colDadosExtraidos).NomeCompleto
+                                      )
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =DataCardKey1.Y + DataCardKey1.Height + 4
+                              - ErrorMessage1:
+                                  Control: Text@0.0.51
+                                  MetadataKey: ErrorMessage
+                                  Properties:
+                                    FontColor: =RGBA(189, 49, 51, 1)
+                                    Height: =15
+                                    Size: =10
+                                    Text: =Parent.Error
+                                    Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =DataCardValue1.Y + DataCardValue1.Height
+                              - StarVisible1:
+                                  Control: Text@0.0.51
+                                  MetadataKey: FieldRequired
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.Center
+                                    Height: =30
+                                    Text: ="*"
+                                    Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                    Width: =30
+                                    Y: =DataCardKey1.Y
+                              - Icon1:
+                                  Control: Icon@0.0.7
+                                  Properties:
+                                    Icon: ="Person"
+                                    IconColor: =RGBA(40, 112, 134, 1)
+                                    IconStyle: ='Icon.IconStyle'.Filled
+                                    Width: =22
+                                    X: =24
+                                    Y: =4
+                              - TextCanvas6_1:
+                                  Control: Text@0.0.51
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.End
+                                    FontItalic: =true
+                                    Height: =20
+                                    Size: =10
+                                    Text: |-
+                                      =If(
+                                          IsBlank(DataCardValue1.Value),
+                                          "Digite o nome",
+                                          If(
+                                              CountIf(GP02_auditores, DataCardValue1.Value = NomeAuditor) = 0,
+                                              "Nome disponível",
+                                              "Encontrei um cadastro com esse nome"
+                                          )
+                                      )
+                                    Visible: |-
+                                      =Switch(
+                                          Form1.DisplayMode,
+                                          DisplayMode.Edit, true,
+                                          DisplayMode.View, false,
+                                          DisplayMode.Disabled, false
+                                      )
+                                    Width: =230
+                                    X: =DataCardValue1.Width-Self.Width+DataCardValue1.X
+                                    Y: =15
+                        - CPF_DataCard1:
+                            Control: TypedDataCard@1.0.7
+                            Variant: TextualEdit
+                            Properties:
+                              DataField: ="cr959_cpf"
+                              Default: =ThisItem.CPF
+                              DisplayName: =DataSourceInfo([@GP02_auditores],DataSourceInfo.DisplayName,CPF)
+                              MaxLength: =DataSourceInfo([@GP02_auditores], DataSourceInfo.MaxLength, CPF)
+                              Required: =false
+                              Update: =DataCardValue13.Value
+                              Width: =284
+                              X: =1
+                              Y: =0
+                            Children:
+                              - DataCardKey13:
+                                  Control: Text@0.0.51
+                                  MetadataKey: FieldName
+                                  Properties:
+                                    Height: =22
+                                    Text: =Parent.DisplayName
+                                    Weight: ='TextCanvas.Weight'.Semibold
+                                    Width: =214
+                                    Wrap: =false
+                                    X: =50
+                                    Y: =10
+                              - DataCardValue13:
+                                  Control: TextInput@0.0.54
+                                  MetadataKey: FieldValue
+                                  Properties:
+                                    AccessibleLabel: =Parent.DisplayName
+                                    BorderColor: |-
+                                      =Switch(
+                                          Parent.DisplayMode,
+                                          DisplayMode.Edit, Color.CadetBlue,
+                                          DisplayMode.View, Color.Transparent,
+                                          DisplayMode.Disabled, Color.Black
+                                      )
+                                    DisplayMode: =Parent.DisplayMode
+                                    FontWeight: =FontWeight.Bold
+                                    Mode: ="'TextInputCanvas.Mode'.TextInputModeSingleLine"
+                                    Required: =Parent.Required
+                                    TriggerOutput: ='TextInputCanvas.TriggerOutput'.Delayed
+                                    ValidationState: =If(IsBlank(Parent.Error), "None", "Error")
+                                    Value: |-
+                                      =Switch(
+                                          Form1.Mode,
+                                          FormMode.Edit,Parent.Default,
+                                          FormMode.View, Parent.Default,
+                                          FormMode.New, First(colDadosExtraidos).Identidade
+                                      )
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =DataCardKey13.Y + DataCardKey13.Height + 8
+                              - ErrorMessage13:
+                                  Control: Text@0.0.51
+                                  MetadataKey: ErrorMessage
+                                  Properties:
+                                    Height: =15
+                                    Text: =Parent.Error
+                                    Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =DataCardValue13.Y + DataCardValue13.Height
+                              - StarVisible13:
+                                  Control: Text@0.0.51
+                                  MetadataKey: FieldRequired
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.Center
+                                    Height: =30
+                                    Text: ="*"
+                                    Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                    Width: =30
+                                    Y: =DataCardKey13.Y
+                              - Icon1_1:
+                                  Control: Icon@0.0.7
+                                  Properties:
+                                    Icon: ="Document"
+                                    IconColor: =RGBA(40, 112, 134, 1)
+                                    IconStyle: ='Icon.IconStyle'.Filled
+                                    Width: =22
+                                    X: =24
+                                    Y: =4
+                              - TextCanvas6:
+                                  Control: Text@0.0.51
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.End
+                                    FontItalic: =true
+                                    Height: =20
+                                    Size: =10
+                                    Text: |-
+                                      =If(
+                                          IsBlank(DataCardValue13.Value),
+                                          "Digite o número do documento",
+                                          If(
+                                              CountIf(GP02_auditores, DataCardValue13.Value = CPF) = 0,
+                                              "Documento disponível",
+                                              "Encontrei um cadastro com essa numeração"
+                                          )
+                                      )
+                                    Visible: |-
+                                      =Switch(
+                                          Form1.DisplayMode,
+                                          DisplayMode.Edit, true,
+                                          DisplayMode.View, false,
+                                          DisplayMode.Disabled, false
+                                      )
+                                    Width: =230
+                                    X: =54
+                                    Y: =11
+                        - Email_DataCard1:
+                            Control: TypedDataCard@1.0.7
+                            Variant: TextualEdit
+                            Properties:
+                              DataField: ="cr959_email"
+                              Default: =ThisItem.Email
+                              DisplayName: =DataSourceInfo([@GP02_auditores],DataSourceInfo.DisplayName,Email)
+                              MaxLength: =DataSourceInfo([@GP02_auditores], DataSourceInfo.MaxLength, Email)
+                              Required: =true
+                              Update: =Lower(DataCardValue3.Value)
+                              Width: =Parent.Width-Login_DataCard1.Width
+                              X: =0
+                              Y: =2
+                            Children:
+                              - DataCardKey3:
+                                  Control: Text@0.0.51
+                                  MetadataKey: FieldName
+                                  Properties:
+                                    Height: =22
+                                    Text: ="E-mail"
+                                    Weight: ='TextCanvas.Weight'.Semibold
+                                    Width: =Parent.Width - 48
+                                    Wrap: =false
+                                    X: =50
+                                    Y: =10
+                              - DataCardValue3:
+                                  Control: TextInput@0.0.54
+                                  MetadataKey: FieldValue
+                                  Properties:
+                                    AccessibleLabel: =Parent.DisplayName
+                                    BorderColor: |-
+                                      =Switch(
+                                          Parent.DisplayMode,
+                                          DisplayMode.Edit, Color.CadetBlue,
+                                          DisplayMode.View, Color.Transparent,
+                                          DisplayMode.Disabled, Color.Black
+                                      )
+                                    DisplayMode: =Parent.DisplayMode
+                                    Mode: ="'TextInputCanvas.Mode'.TextInputModeSingleLine"
+                                    Required: =Parent.Required
+                                    TriggerOutput: ='TextInputCanvas.TriggerOutput'.Delayed
+                                    ValidationState: =If(IsBlank(Parent.Error), "None", "Error")
+                                    Value: =Parent.Default
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =DataCardKey3.Y + DataCardKey3.Height + 4
+                              - ErrorMessage3:
+                                  Control: Text@0.0.51
+                                  MetadataKey: ErrorMessage
+                                  Properties:
+                                    FontColor: =RGBA(189, 49, 51, 1)
+                                    Height: =15
+                                    Size: =10
+                                    Text: =Parent.Error
+                                    Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =DataCardValue3.Y + DataCardValue3.Height
+                              - StarVisible3:
+                                  Control: Text@0.0.51
+                                  MetadataKey: FieldRequired
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.Center
+                                    Height: =30
+                                    Text: ="*"
+                                    Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                    Width: =30
+                                    Y: =DataCardKey3.Y
+                              - Icon1_2:
+                                  Control: Icon@0.0.7
+                                  Properties:
+                                    Icon: ="Mail"
+                                    IconColor: =RGBA(40, 112, 134, 1)
+                                    IconStyle: ='Icon.IconStyle'.Filled
+                                    Width: =22
+                                    X: =24
+                                    Y: =4
+                              - TextCanvas6_2:
+                                  Control: Text@0.0.51
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.End
+                                    FontItalic: =true
+                                    Height: =20
+                                    Size: =10
+                                    Text: |-
+                                      =If(
+                                          IsBlank(DataCardValue3.Value),
+                                          "Digite o e-mail",
+                                          If(
+                                              !IsMatch(DataCardValue3.Value, Match.Email),
+                                              "E-mail inválido",
+                                              If(
+                                                  CountIf(GP02_auditores, DataCardValue3.Value = Email) = 0,
+                                                  "E-mail disponível",
+                                                  "Encontrei um cadastro com esse E-mail"
+                                              )
+                                          )
+                                      )
+                                    Visible: |-
+                                      =Switch(
+                                          Form1.DisplayMode,
+                                          DisplayMode.Edit, true,
+                                          DisplayMode.View, false,
+                                          DisplayMode.Disabled, false
+                                      )
+                                    Width: =230
+                                    X: =DataCardValue3.Width-Self.Width+DataCardValue3.X
+                                    Y: =15
+                        - Login_DataCard1:
+                            Control: TypedDataCard@1.0.7
+                            Variant: TextualEdit
+                            Properties:
+                              DataField: ="cr959_login"
+                              Default: =ThisItem.Login
+                              DisplayName: =DataSourceInfo([@GP02_auditores],DataSourceInfo.DisplayName,Login)
+                              MaxLength: =DataSourceInfo([@GP02_auditores], DataSourceInfo.MaxLength, Login)
+                              Required: =true
+                              Update: =DataCardValue8.Value
+                              Width: =284
+                              X: =1
+                              Y: =2
+                            Children:
+                              - DataCardKey8:
+                                  Control: Text@0.0.51
+                                  MetadataKey: FieldName
+                                  Properties:
+                                    Height: =22
+                                    Text: =Parent.DisplayName
+                                    Weight: ='TextCanvas.Weight'.Semibold
+                                    Width: =Parent.Width - 48
+                                    Wrap: =false
+                                    X: =50
+                                    Y: =10
+                              - DataCardValue8:
+                                  Control: TextInput@0.0.54
+                                  MetadataKey: FieldValue
+                                  Properties:
+                                    AccessibleLabel: =Parent.DisplayName
+                                    BorderColor: |-
+                                      =Switch(
+                                          Parent.DisplayMode,
+                                          DisplayMode.Edit, Color.CadetBlue,
+                                          DisplayMode.View, Color.Transparent,
+                                          DisplayMode.Disabled, Color.Black
+                                      )
+                                    DisplayMode: |+
+                                      =DisplayMode.Disabled
+
+
+
+
+                                    Mode: ="'TextInputCanvas.Mode'.TextInputModeSingleLine"
+                                    Required: =Parent.Required
+                                    TriggerOutput: ='TextInputCanvas.TriggerOutput'.Delayed
+                                    ValidationState: =If(IsBlank(Parent.Error), "None", "Error")
+                                    Value: |+
+                                      =Switch(
+                                          Form1.Mode,
+                                          FormMode.Edit,Parent.Default,
+                                          FormMode.View, Parent.Default,
+                                          FormMode.New, If(
+                                          "@" in DataCardValue3.Value,
+                                          Left(DataCardValue3.Value, Find("@", DataCardValue3.Value) - 1),
+                                          DataCardValue3.Value
+                                      )
+                                      )
+
+
+
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =DataCardKey8.Y + DataCardKey8.Height + 4
+                              - ErrorMessage8:
+                                  Control: Text@0.0.51
+                                  MetadataKey: ErrorMessage
+                                  Properties:
+                                    FontColor: =RGBA(189, 49, 51, 1)
+                                    Height: =15
+                                    Size: =10
+                                    Text: =Parent.Error
+                                    Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =DataCardValue8.Y + DataCardValue8.Height
+                              - StarVisible8:
+                                  Control: Text@0.0.51
+                                  MetadataKey: FieldRequired
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.Center
+                                    Height: =30
+                                    Text: ="*"
+                                    Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                    Width: =30
+                                    Y: =DataCardKey8.Y
+                              - Icon1_6:
+                                  Control: Icon@0.0.7
+                                  Properties:
+                                    Icon: ="Open"
+                                    IconColor: =RGBA(40, 112, 134, 1)
+                                    IconStyle: ='Icon.IconStyle'.Filled
+                                    Width: =22
+                                    X: =24
+                                    Y: =5
+                              - TextCanvas6_3:
+                                  Control: Text@0.0.51
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.End
+                                    FontItalic: =true
+                                    Height: =21
+                                    Size: =10
+                                    Text: |-
+                                      =If(
+                                          IsBlank(DataCardValue8.Value),
+                                          "Digite o login",
+                                          If(
+                                              CountIf(GP02_auditores, DataCardValue8.Value = Login) = 0,
+                                              "Login disponível",
+                                              "Encontrei um cadastro com esse Login"
+                                          )
+                                      )
+                                    Visible: |-
+                                      =Switch(
+                                          Form1.DisplayMode,
+                                          DisplayMode.Edit, true,
+                                          DisplayMode.View, false,
+                                          DisplayMode.Disabled, false
+                                      )
+                                    Width: =230
+                                    X: =54
+                                    Y: =15
+                        - id_empresa_DataCard1:
+                            Control: TypedDataCard@1.0.7
+                            Variant: ComboBoxEdit
+                            Properties:
+                              DataField: ="cr959_id_empresa"
+                              Default: =ThisItem.id_empresa
+                              DisplayName: =DataSourceInfo([@GP02_auditores],DataSourceInfo.DisplayName,id_empresa)
+                              Required: =false
+                              Update: =DataCardValue4.Selected
+                              Width: =Parent.Width-Cargo_DataCard1.Width
+                              X: =0
+                              Y: =4
+                            Children:
+                              - DataCardKey4:
+                                  Control: Text@0.0.51
+                                  MetadataKey: FieldName
+                                  Properties:
+                                    Height: =22
+                                    Text: ="Empresa"
+                                    Weight: ='TextCanvas.Weight'.Semibold
+                                    Width: =Parent.Width - 48
+                                    Wrap: =false
+                                    X: =24
+                                    Y: =10
+                              - DataCardValue4:
+                                  Control: ComboBox@0.0.51
+                                  MetadataKey: FieldValue
+                                  Properties:
+                                    AccessibleLabel: =Parent.DisplayName
+                                    BorderColor: |-
+                                      =Switch(
+                                          Parent.DisplayMode,
+                                          DisplayMode.Edit, Color.CadetBlue,
+                                          DisplayMode.View, Color.Transparent,
+                                          DisplayMode.Disabled, Color.Black
+                                      )
+                                    DefaultSelectedItems: =[Parent.Default]
+                                    DisplayMode: =Parent.DisplayMode
+                                    Items: =Filter(GP10_empresa, 'GP10_empresa (Modos de exibição)'.'Exibição de Consulta de GP10_empresa')
+                                    Required: =Parent.Required
+                                    TriggerOutput: ='ComboboxCanvas.TriggerOutput'.Delayed
+                                    ValidationState: =If(IsBlank(Parent.Error), "None", "Error")
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =DataCardKey4.Y + DataCardKey4.Height + 4
+                                  Children:
+                                    - PK_empresa1:
+                                        Control: ComboBoxDataField@1.5.0
+                                        Variant: textualColumn
+                                        IsLocked: true
+                                        Properties:
+                                          FieldDisplayName: ="PK_empresa"
+                                          FieldName: ="cr959_pk_empresa"
+                                          FieldType: ="s"
+                                          Order: =2
+                                    - NmeEmpresa1:
+                                        Control: ComboBoxDataField@1.5.0
+                                        Variant: textualColumn
+                                        IsLocked: true
+                                        Properties:
+                                          FieldDisplayName: ="NmeEmpresa"
+                                          FieldName: ="cr959_nmeempresa"
+                                          FieldType: ="s"
+                                          Order: =1
+                                    - NroCNPJ1:
+                                        Control: ComboBoxDataField@1.5.0
+                                        Variant: textualColumn
+                                        IsLocked: true
+                                        Properties:
+                                          FieldDisplayName: ="NroCNPJ"
+                                          FieldName: ="cr959_nrocnpj"
+                                          FieldType: ="s"
+                                          Order: =3
+                                    - NmeUF1:
+                                        Control: ComboBoxDataField@1.5.0
+                                        Variant: textualColumn
+                                        IsLocked: true
+                                        Properties:
+                                          FieldDisplayName: ="NmeUF"
+                                          FieldName: ="cr959_nmeuf"
+                                          FieldType: ="s"
+                                          Order: =4
+                                    - NmeCidade1:
+                                        Control: ComboBoxDataField@1.5.0
+                                        Variant: textualColumn
+                                        IsLocked: true
+                                        Properties:
+                                          FieldDisplayName: ="NmeCidade"
+                                          FieldName: ="cr959_nmecidade"
+                                          FieldType: ="s"
+                                          Order: =5
+                                    - NmeResponsavel1:
+                                        Control: ComboBoxDataField@1.5.0
+                                        Variant: textualColumn
+                                        IsLocked: true
+                                        Properties:
+                                          FieldDisplayName: ="NmeResponsavel"
+                                          FieldName: ="cr959_nmeresponsavel"
+                                          FieldType: ="s"
+                                          Order: =6
+                              - ErrorMessage4:
+                                  Control: Text@0.0.51
+                                  MetadataKey: ErrorMessage
+                                  Properties:
+                                    Height: =30
+                                    Text: =Parent.Error
+                                    Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =DataCardValue4.Y + DataCardValue4.Height
+                              - StarVisible4:
+                                  Control: Text@0.0.51
+                                  MetadataKey: FieldRequired
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.Center
+                                    Height: =20
+                                    Text: ="*"
+                                    Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                    Width: =30
+                                    Y: =DataCardKey4.Y
+                        - Cargo_DataCard1:
+                            Control: TypedDataCard@1.0.7
+                            Variant: TextualEdit
+                            Properties:
+                              DataField: ="cr959_cargo"
+                              Default: =ThisItem.Cargo
+                              DisplayName: =DataSourceInfo([@GP02_auditores],DataSourceInfo.DisplayName,Cargo)
+                              MaxLength: =DataSourceInfo([@GP02_auditores], DataSourceInfo.MaxLength, Cargo)
+                              Required: =true
+                              Update: =DataCardValue2.Value
+                              Width: =284
+                              X: =1
+                              Y: =4
+                            Children:
+                              - DataCardKey2:
+                                  Control: Text@0.0.51
+                                  MetadataKey: FieldName
+                                  Properties:
+                                    Height: =22
+                                    Text: =Parent.DisplayName
+                                    Weight: ='TextCanvas.Weight'.Semibold
+                                    Width: =Parent.Width - 48
+                                    Wrap: =false
+                                    X: =50
+                                    Y: =10
+                              - DataCardValue2:
+                                  Control: TextInput@0.0.54
+                                  MetadataKey: FieldValue
+                                  Properties:
+                                    AccessibleLabel: =Parent.DisplayName
+                                    BorderColor: |-
+                                      =Switch(
+                                          Parent.DisplayMode,
+                                          DisplayMode.Edit, Color.CadetBlue,
+                                          DisplayMode.View, Color.Transparent,
+                                          DisplayMode.Disabled, Color.Black
+                                      )
+                                    DisplayMode: =Parent.DisplayMode
+                                    Mode: ="'TextInputCanvas.Mode'.TextInputModeSingleLine"
+                                    Required: =Parent.Required
+                                    TriggerOutput: ='TextInputCanvas.TriggerOutput'.Delayed
+                                    ValidationState: =If(IsBlank(Parent.Error), "None", "Error")
+                                    Value: =Parent.Default
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =DataCardKey2.Y + DataCardKey2.Height + 4
+                              - ErrorMessage2:
+                                  Control: Text@0.0.51
+                                  MetadataKey: ErrorMessage
+                                  Properties:
+                                    FontColor: =RGBA(189, 49, 51, 1)
+                                    Height: =15
+                                    Size: =10
+                                    Text: =Parent.Error
+                                    Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =DataCardValue2.Y + DataCardValue2.Height
+                              - StarVisible2:
+                                  Control: Text@0.0.51
+                                  MetadataKey: FieldRequired
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.Center
+                                    Height: =30
+                                    Text: ="*"
+                                    Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                    Width: =30
+                                    Y: =DataCardKey2.Y
+                              - Icon1_7:
+                                  Control: Icon@0.0.7
+                                  Properties:
+                                    Icon: ="ServiceBell"
+                                    IconColor: =RGBA(40, 112, 134, 1)
+                                    IconStyle: ='Icon.IconStyle'.Filled
+                                    Width: =22
+                                    X: =24
+                                    Y: =4
+                        - Matricula_DataCard1:
+                            Control: TypedDataCard@1.0.7
+                            Variant: TextualEdit
+                            Properties:
+                              DataField: ="cr959_matricula"
+                              Default: =ThisItem.Matricula
+                              DisplayName: =DataSourceInfo([@GP02_auditores],DataSourceInfo.DisplayName,Matricula)
+                              MaxLength: =DataSourceInfo([@GP02_auditores], DataSourceInfo.MaxLength, Matricula)
+                              Required: =true
+                              Update: =DataCardValue5.Value
+                              Width: =Parent.Width-UF_DataCard1.Width
+                              X: =0
+                              Y: =6
+                            Children:
+                              - DataCardKey5:
+                                  Control: Text@0.0.51
+                                  MetadataKey: FieldName
+                                  Properties:
+                                    Height: =22
+                                    Text: =Parent.DisplayName
+                                    Weight: ='TextCanvas.Weight'.Semibold
+                                    Width: =Parent.Width - 48
+                                    Wrap: =false
+                                    X: =50
+                                    Y: =10
+                              - DataCardValue5:
+                                  Control: TextInput@0.0.54
+                                  MetadataKey: FieldValue
+                                  Properties:
+                                    AccessibleLabel: =Parent.DisplayName
+                                    BorderColor: |-
+                                      =Switch(
+                                          Parent.DisplayMode,
+                                          DisplayMode.Edit, Color.CadetBlue,
+                                          DisplayMode.View, Color.Transparent,
+                                          DisplayMode.Disabled, Color.Black
+                                      )
+                                    DisplayMode: =DisplayMode.Disabled
+                                    Mode: ="'TextInputCanvas.Mode'.TextInputModeSingleLine"
+                                    Required: =Parent.Required
+                                    TriggerOutput: ='TextInputCanvas.TriggerOutput'.Delayed
+                                    ValidationState: =If(IsBlank(Parent.Error), "None", "Error")
+                                    Value: |-
+                                      =Switch(
+                                          Form1.Mode,
+                                          FormMode.Edit,Parent.Default,
+                                          FormMode.View, Parent.Default,
+                                          FormMode.New, "AC0000"&Last(GP02_auditores).PK_auditores
+                                      )
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =DataCardKey5.Y + DataCardKey5.Height + 4
+                              - ErrorMessage5:
+                                  Control: Text@0.0.51
+                                  MetadataKey: ErrorMessage
+                                  Properties:
+                                    FontColor: =RGBA(189, 49, 51, 1)
+                                    Height: =15
+                                    Size: =10
+                                    Text: =Parent.Error
+                                    Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =DataCardValue5.Y + DataCardValue5.Height
+                              - StarVisible5:
+                                  Control: Text@0.0.51
+                                  MetadataKey: FieldRequired
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.Center
+                                    Height: =30
+                                    Text: ="*"
+                                    Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                    Width: =30
+                                    Y: =DataCardKey5.Y
+                              - Icon1_4:
+                                  Control: Icon@0.0.7
+                                  Properties:
+                                    Icon: ="DocumentBulletList"
+                                    IconColor: =RGBA(40, 112, 134, 1)
+                                    IconStyle: ='Icon.IconStyle'.Filled
+                                    Width: =22
+                                    X: =24
+                                    Y: =4
+                        - UF_DataCard1:
+                            Control: TypedDataCard@1.0.7
+                            Variant: TextualEdit
+                            Properties:
+                              DataField: ="cr959_uf"
+                              Default: =ThisItem.UF
+                              DisplayName: =DataSourceInfo([@GP02_auditores],DataSourceInfo.DisplayName,UF)
+                              MaxLength: =DataSourceInfo([@GP02_auditores], DataSourceInfo.MaxLength, UF)
+                              Required: =true
+                              Update: =ComboboxCanvas1.Selected.Value
+                              Width: =284
+                              X: =1
+                              Y: =6
+                            Children:
+                              - DataCardKey7:
+                                  Control: Text@0.0.51
+                                  MetadataKey: FieldName
+                                  Properties:
+                                    Height: =22
+                                    Text: =Parent.DisplayName
+                                    Weight: ='TextCanvas.Weight'.Semibold
+                                    Width: =Parent.Width - 48
+                                    Wrap: =false
+                                    X: =50
+                                    Y: =10
+                              - ErrorMessage7:
+                                  Control: Text@0.0.51
+                                  MetadataKey: ErrorMessage
+                                  Properties:
+                                    FontColor: =RGBA(189, 49, 51, 1)
+                                    Height: =15
+                                    Size: =10
+                                    Text: =Parent.Error
+                                    Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =ComboboxCanvas1.Y + ComboboxCanvas1.Height
+                              - StarVisible7:
+                                  Control: Text@0.0.51
+                                  MetadataKey: FieldRequired
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.Center
+                                    Height: =30
+                                    Text: ="*"
+                                    Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                    Width: =30
+                                    Y: =DataCardKey7.Y
+                              - ComboboxCanvas1:
+                                  Control: ComboBox@0.0.51
+                                  Properties:
+                                    AccessibleLabel: =Parent.DisplayName
+                                    BorderColor: |-
+                                      =Switch(
+                                          Parent.DisplayMode,
+                                          DisplayMode.Edit, Color.CadetBlue,
+                                          DisplayMode.View, Color.Transparent,
+                                          DisplayMode.Disabled, Color.Black
+                                      )
+                                    BorderRadius: =4
+                                    DefaultSelectedItems: |+
+                                      =Switch(
+                                          Form1.Mode,
+                                          FormMode.Edit,[Parent.Default],
+                                          FormMode.View, [Parent.Default],
+                                          FormMode.New, [First(colDadosExtraidos).UF]
+                                      )
+
+
+
+                                    DisplayMode: =Parent.DisplayMode
+                                    InputTextPlaceholder: =Parent.Default
+                                    IsSearchable: =false
+                                    Items: =Sort(Distinct(GP13_localidade, UF), Value, SortOrder.Ascending)
+                                    TriggerOutput: ='ComboboxCanvas.TriggerOutput'.Delayed
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =DataCardKey7.Y + DataCardKey7.Height + 4
+                                  Children:
+                                    - Value2:
+                                        Control: ComboBoxDataField@1.5.0
+                                        Variant: textualColumn
+                                        IsLocked: true
+                                        Properties:
+                                          FieldDisplayName: ="Value"
+                                          FieldName: ="Value"
+                                          FieldType: ="e"
+                                          Order: =1
+                              - Icon1_8:
+                                  Control: Icon@0.0.7
+                                  Properties:
+                                    Icon: ="Globe"
+                                    IconColor: =RGBA(40, 112, 134, 1)
+                                    IconStyle: ='Icon.IconStyle'.Filled
+                                    Width: =22
+                                    X: =24
+                                    Y: =4
+                        - Situacao_DataCard1:
+                            Control: TypedDataCard@1.0.7
+                            Variant: TextualEdit
+                            Properties:
+                              DataField: ="cr959_situacao"
+                              Default: =ThisItem.Situacao
+                              DisplayName: =DataSourceInfo([@GP02_auditores],DataSourceInfo.DisplayName,Situacao)
+                              MaxLength: =DataSourceInfo([@GP02_auditores], DataSourceInfo.MaxLength, Situacao)
+                              Required: =true
+                              Update: =ComboboxCanvas1_2.Selected.Value
+                              Width: =Parent.Width-Classificacao_DataCard1.Width
+                              X: =0
+                              Y: =8
+                            Children:
+                              - DataCardKey6:
+                                  Control: Text@0.0.51
+                                  MetadataKey: FieldName
+                                  Properties:
+                                    Height: =22
+                                    Text: =Parent.DisplayName
+                                    Weight: ='TextCanvas.Weight'.Semibold
+                                    Width: =Parent.Width - 48
+                                    Wrap: =false
+                                    X: =50
+                                    Y: =10
+                              - ErrorMessage6:
+                                  Control: Text@0.0.51
+                                  MetadataKey: ErrorMessage
+                                  Properties:
+                                    FontColor: =RGBA(189, 49, 51, 1)
+                                    Height: =15
+                                    Size: =10
+                                    Text: =Parent.Error
+                                    Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =ComboboxCanvas1_2.Y + ComboboxCanvas1_2.Height
+                              - StarVisible6:
+                                  Control: Text@0.0.51
+                                  MetadataKey: FieldRequired
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.Center
+                                    Height: =30
+                                    Text: ="*"
+                                    Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                    Width: =30
+                                    Y: =DataCardKey6.Y
+                              - Icon1_5:
+                                  Control: Icon@0.0.7
+                                  Properties:
+                                    Icon: ="ArrowClockwise"
+                                    IconColor: =RGBA(40, 112, 134, 1)
+                                    IconStyle: ='Icon.IconStyle'.Filled
+                                    Width: =22
+                                    X: =24
+                                    Y: =4
+                              - ComboboxCanvas1_2:
+                                  Control: ComboBox@0.0.51
+                                  Properties:
+                                    AccessibleLabel: =Parent.DisplayName
+                                    BorderColor: |-
+                                      =Switch(
+                                          Parent.DisplayMode,
+                                          DisplayMode.Edit, Color.CadetBlue,
+                                          DisplayMode.View, Color.Transparent,
+                                          DisplayMode.Disabled, Color.Black
+                                      )
+                                    BorderRadius: =4
+                                    DefaultSelectedItems: |+
+                                      =Switch(
+                                          Form1.Mode,
+                                          FormMode.Edit,[Parent.Default],
+                                          FormMode.View, [Parent.Default],
+                                          FormMode.New, ["Ativo"]
+                                      )
+
+
+                                    DisplayMode: =Parent.DisplayMode
+                                    InputTextPlaceholder: =Parent.Default
+                                    IsSearchable: =false
+                                    Items: =["Ativo", "Inativo"]
+                                    TriggerOutput: ='ComboboxCanvas.TriggerOutput'.Delayed
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =DataCardKey7.Y + DataCardKey7.Height + 4
+                        - Classificacao_DataCard1:
+                            Control: TypedDataCard@1.0.7
+                            Variant: TextualEdit
+                            Properties:
+                              DataField: ="cr959_classificacao"
+                              Default: =ThisItem.Classificacao
+                              DisplayName: =DataSourceInfo([@GP02_auditores],DataSourceInfo.DisplayName,Classificacao)
+                              MaxLength: =DataSourceInfo([@GP02_auditores], DataSourceInfo.MaxLength, Classificacao)
+                              Required: =true
+                              Update: =ComboboxCanvas1_1.Selected.Value
+                              Width: =284
+                              X: =1
+                              Y: =8
+                            Children:
+                              - DataCardKey12:
+                                  Control: Text@0.0.51
+                                  MetadataKey: FieldName
+                                  Properties:
+                                    Height: =22
+                                    Text: =Parent.DisplayName
+                                    Weight: ='TextCanvas.Weight'.Semibold
+                                    Width: =Parent.Width - 48
+                                    Wrap: =false
+                                    X: =50
+                                    Y: =10
+                              - ErrorMessage12:
+                                  Control: Text@0.0.51
+                                  MetadataKey: ErrorMessage
+                                  Properties:
+                                    FontColor: =RGBA(189, 49, 51, 1)
+                                    Height: =15
+                                    Size: =10
+                                    Text: =Parent.Error
+                                    Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =ComboboxCanvas1_1.Y + ComboboxCanvas1_1.Height
+                              - StarVisible12:
+                                  Control: Text@0.0.51
+                                  MetadataKey: FieldRequired
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.Center
+                                    Height: =30
+                                    Text: ="*"
+                                    Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                    Width: =30
+                                    Y: =DataCardKey12.Y
+                              - Icon1_9:
+                                  Control: Icon@0.0.7
+                                  Properties:
+                                    Icon: ="AppsListDetail"
+                                    IconColor: =RGBA(40, 112, 134, 1)
+                                    IconStyle: ='Icon.IconStyle'.Filled
+                                    Width: =22
+                                    X: =24
+                                    Y: =4
+                              - ComboboxCanvas1_1:
+                                  Control: ComboBox@0.0.51
+                                  Properties:
+                                    AccessibleLabel: =Parent.DisplayName
+                                    BorderColor: |-
+                                      =Switch(
+                                          Parent.DisplayMode,
+                                          DisplayMode.Edit, Color.CadetBlue,
+                                          DisplayMode.View, Color.Transparent,
+                                          DisplayMode.Disabled, Color.Black
+                                      )
+                                    BorderRadius: =4
+                                    DefaultSelectedItems: |+
+                                      =Switch(
+                                          Form1.Mode,
+                                          FormMode.Edit,[Parent.Default],
+                                          FormMode.View, [Parent.Default],
+                                          FormMode.New, ["Auditor"]
+                                      )
+
+
+                                    DisplayMode: =Parent.DisplayMode
+                                    InputTextPlaceholder: =Parent.Default
+                                    IsSearchable: =false
+                                    Items: =["Auditor", "Gestor", "Auditor/Gestor"]
+                                    TriggerOutput: ='ComboboxCanvas.TriggerOutput'.Delayed
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =DataCardKey7.Y + DataCardKey7.Height + 4
+                  - ButtonCanvas4:
+                      Control: Button@0.0.45
+                      Properties:
+                        BasePaletteColor: =RGBA(141, 229, 250, 1)
+                        Icon: ="Edit"
+                        OnSelect: =EditForm(Form1)
+                        Text: ="Editar"
+                        Visible: |-
+                          =Switch(
+                              Form1.DisplayMode,
+                              DisplayMode.Edit, false,
+                              DisplayMode.View, true,
+                              DisplayMode.Disabled, false
+                          )
+                        X: =15
+                        Y: =Parent.Height - Self.Height - 10
+                  - ButtonCanvas4_1:
+                      Control: Button@0.0.45
+                      Properties:
+                        BasePaletteColor: =RGBA(141, 229, 250, 1)
+                        DisplayMode: |-
+                          =If(
+                              IsBlank(DataCardValue1.Value) ||
+                              IsBlank(DataCardValue13.Value) ||
+                              IsBlank(DataCardValue3.Value) ||
+                              IsBlank(DataCardValue8.Value) ||
+                              IsBlank(DataCardValue4.Selected) ||
+                              IsBlank(DataCardValue2.Value) ||
+                              IsBlank(DataCardValue5.Value) ||
+                              IsBlank(ComboboxCanvas1.Selected) ||
+                              IsBlank(ComboboxCanvas1_2.Selected) ||
+                              IsBlank(ComboboxCanvas1_1.Selected),
+                              DisplayMode.Disabled,
+                              DisplayMode.Edit
+                          )
+                        Icon: ="Save"
+                        OnSelect: |-
+                          =SubmitForm(Form1);
+                          ForAll(
+                              DataCardValue21.Attachments,
+                              Patch(
+                                  GP09_anexos,
+                                  Defaults(GP09_anexos),
+                                  {
+                                      TipoDocumento: First(colDadosExtraidos).TipoDocumento,
+                                      DtaCarregamento: Now(),
+                                      Anexo: {
+                                          FileName: ThisRecord.Name,
+                                          Value: ThisRecord.Value
+                                      },
+                                      id_auditor: LookUp(
+                                          GP02_auditores,
+                                          PK_auditores = Form1.LastSubmit.PK_auditores
+                                      )
+                                  }
+                              )
+                          );
+                          Set(
+                              SelectFuncionario,
+                              Form1.LastSubmit
+                          );
+                          ViewForm(Form1)
+                        Text: ="Salvar"
+                        Visible: |-
+                          =Switch(
+                              Form1.DisplayMode,
+                              DisplayMode.Edit, true,
+                              DisplayMode.View, false,
+                              DisplayMode.Disabled, false
+                          )
+                        X: =Parent.Width - 120
+                        Y: =Parent.Height - Self.Height - 10
+                  - ButtonCanvas4_2:
+                      Control: Button@0.0.45
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Icon: ="Dismiss"
+                        IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                        OnSelect: =ResetForm(Form1); Reset(DataCardValue21); Clear(colDadosExtraidos); ViewForm(Form1)
+                        Text: ="Cancelar"
+                        Visible: |-
+                          =Switch(
+                              Form1.DisplayMode,
+                              DisplayMode.Edit, true,
+                              DisplayMode.View, false,
+                              DisplayMode.Disabled, false
+                          )
+                        X: =Parent.Width - 220
+                        Y: =Parent.Height - Self.Height - 10
+                  - TextCanvas24_13:
+                      Control: Text@0.0.51
+                      Properties:
+                        Height: =19
+                        Size: =12
+                        Text: |-
+                          =Switch(
+                              Form1.Mode,
+                              FormMode.Edit, "Editar cadastro do auditor",
+                              FormMode.View, "Visualizar cadastro do auditor",
+                              FormMode.New,"Cadastrar novo auditor"
+                          )
+                        Weight: ='TextCanvas.Weight'.Bold
+                        Width: =331
+                        X: =21
+                        Y: =15
+                  - Container4:
+                      Control: GroupContainer@1.3.0
+                      Variant: ManualLayout
+                      Properties:
+                        BorderColor: |-
+                          =Switch(
+                              Parent.DisplayMode,
+                              DisplayMode.Edit, Color.CadetBlue,
+                              DisplayMode.View, Color.Transparent,
+                              DisplayMode.Disabled, Color.Black
+                          )
+                        BorderThickness: =1
+                        Height: =143
+                        Visible: "=false  \r\n\r\n// Switch(\r\n//     Form1.Mode;         \r\n//     FormMode.Edit; false;     \r\n//     FormMode.View; false;        \r\n// //     FormMode.New; true          "
+                        Width: =Parent.Width - 65
+                        X: =32
+                        Y: =Form1.Y + Form1.Height + 10
+                      Children:
+                        - DataCardValue21:
+                            Control: Attachments@2.3.0
+                            Group: Group1
+                            Properties:
+                              AddAttachmentText: ="Carregar arquivo"
+                              BorderStyle: =BorderStyle.None
+                              DisplayMode: =
+                              Height: =95
+                              MaxAttachmentSize: =128
+                              MaxAttachments: =1
+                              MaxAttachmentsText: =""
+                              NoAttachmentsText: ="Não há arquivo."
+                              PaddingBottom: =5
+                              PaddingLeft: =If(Self.DisplayMode = DisplayMode.Edit, 5, 0)
+                              PaddingRight: =5
+                              PaddingTop: =5
+                              Tooltip: =
+                              Visible: |-
+                                =Switch(
+                                    Form1.DisplayMode,
+                                    DisplayMode.Edit, true,
+                                    DisplayMode.View, false,
+                                    DisplayMode.Disabled, false
+                                )
+                              Width: =Parent.Width - 130
+                              X: =15
+                              Y: =32
+                        - ButtonCanvas5:
+                            Control: Button@0.0.45
+                            Group: Group1
+                            Properties:
+                              BasePaletteColor: =RGBA(141, 229, 250, 1)
+                              DisplayMode: |-
+                                =If(
+                                    CountRows(DataCardValue21.Attachments) = 0,
+                                    DisplayMode.Disabled,
+                                    DisplayMode.Edit
+                                )
+                              Height: =37
+                              Icon: ="Attach"
+                              Layout: ='ButtonCanvas.Layout'.IconOnly
+                              OnSelect: |-
+                                =Set(
+                                    varResultadId,
+                                    LeituraDocumentos.Predict(First(DataCardValue21.Attachments).Value)
+                                );
+
+                                ClearCollect(
+                                    colDadosExtraidos,
+                                    {
+                                        NomeCompleto: varResultadId.StructuredOutput.dados_principais.nome,
+                                        Identidade: varResultadId.StructuredOutput.dados_principais.numero_identificacao,
+                                        UF: varResultadId.StructuredOutput.detalhes.uf_emissao,
+                                        DataNascimento: varResultadId.StructuredOutput.dados_principais.data_nascimento,
+                                        TipoDocumento: varResultadId.StructuredOutput.metadata.tipo_documento
+                                    }
+                                );
+                              Visible: |-
+                                =Switch(
+                                    Form1.DisplayMode,
+                                    DisplayMode.Edit, true,
+                                    DisplayMode.View, false,
+                                    DisplayMode.Disabled, false
+                                )
+                              Width: =45
+                              X: =Parent.Width - 80
+                              Y: =57
+                        - DataCardKey6_1:
+                            Control: Text@0.0.51
+                            Group: Group1
+                            Properties:
+                              Height: =26
+                              Text: ="Carregar dados do documento"
+                              Weight: ='TextCanvas.Weight'.Semibold
+                              Width: =500
+                              Wrap: =false
+                              X: =52
+                              Y: =5
+                        - Icon1_10:
+                            Control: Icon@0.0.7
+                            Group: Group1
+                            Properties:
+                              Icon: ="Attach"
+                              IconColor: =RGBA(40, 112, 134, 1)
+                              IconStyle: ='Icon.IconStyle'.Filled
+                              Width: =22
+                              X: =18
+                        - TextCanvas5:
+                            Control: Text@0.0.51
+                            Properties:
+                              Align: ='TextCanvas.Align'.Start
+                              FontItalic: =true
+                              Height: =26
+                              Size: =10
+                              Text: ="Selecione um documento para carregar automaticamente as informações"
+                              VerticalAlign: =VerticalAlign.Middle
+                              Visible: |+
+                                =    CountRows(DataCardValue21.Attachments) = 0
+                              Width: =496
+                              X: =264
+                              Y: =3
+            - Container2_2:
+                Control: GroupContainer@1.3.0
+                Variant: ManualLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: =74
+                  Width: =Parent.Width - 20
+                  X: =10
+                  Y: =10
+                Children:
+                  - ComboboxCanvas7:
+                      Control: ComboBox@0.0.51
+                      Properties:
+                        InputTextPlaceholder: ="Clique para selecionar"
+                        Items: =Table(["Todos"],Sort(Distinct(GP10_empresa, NmeEmpresa),SortOrder.Ascending))
+                        TriggerOutput: ='ComboboxCanvas.TriggerOutput'.Delayed
+                        X: =234
+                        Y: =30
+                  - ComboboxCanvas7_1:
+                      Control: ComboBox@0.0.51
+                      Properties:
+                        InputTextPlaceholder: ="Clique para selecionar"
+                        IsSearchable: =false
+                        Items: =["Todos", "Ativo", "Inativo"]
+                        TriggerOutput: ='ComboboxCanvas.TriggerOutput'.Delayed
+                        Width: =191
+                        X: =29
+                        Y: =30
+                  - TextCanvas24:
+                      Control: Text@0.0.51
+                      Properties:
+                        Height: =20
+                        Size: =12
+                        Text: ="Situação do cadastro"
+                        Weight: ='TextCanvas.Weight'.Bold
+                        Width: =178
+                        X: =29
+                        Y: =10
+                  - TextCanvas24_1:
+                      Control: Text@0.0.51
+                      Properties:
+                        Height: =20
+                        Size: =12
+                        Text: ="Empresa"
+                        Weight: ='TextCanvas.Weight'.Bold
+                        Width: =178
+                        X: =234
+                        Y: =10
+                  - TextCanvas24_2:
+                      Control: Text@0.0.51
+                      Properties:
+                        Height: =20
+                        Size: =12
+                        Text: ="E-mail"
+                        Weight: ='TextCanvas.Weight'.Bold
+                        Width: =178
+                        X: =570
+                        Y: =10
+                  - TextInputCanvas16:
+                      Control: TextInput@0.0.54
+                      Properties:
+                        TriggerOutput: ='TextInputCanvas.TriggerOutput'.Delayed
+                        Width: =Parent.Width - 615
+                        X: =570
+                        Y: =30
+                  - ButtonCanvas43:
+                      Control: Button@0.0.45
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Icon: ="Dismiss"
+                        Layout: ='ButtonCanvas.Layout'.IconOnly
+                        OnSelect: =Reset(ComboboxCanvas7_1);Reset(ComboboxCanvas7);Reset(TextInputCanvas16)
+                        Width: =27
+                        X: =Parent.Width - 40
+                        Y: =30
+      - TxtPagina_1:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Start
+            Height: =23
+            Size: =15.56
+            Text: ="Plataforma de Auditoria Digital"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =724
+            X: =133
+            Y: =10
+      - BotaoConfig_1:
+          Control: Button@0.0.45
+          Properties:
+            Appearance: ='ButtonCanvas.Appearance'.Transparent
+            Height: =45
+            Icon: ="Settings"
+            IconStyle: ='ButtonCanvas.IconStyle'.Outline
+            Layout: ='ButtonCanvas.Layout'.IconOnly
+            OnSelect: =Navigate(TelaConfiguracao, ScreenTransition.Fade)
+            Text: =
+            Width: =61.13
+            Y: =Parent.Height - 60
+      - TxtConfig_1:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            Height: =16
+            Size: =11.11
+            Text: ="Config"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =61.13
+            Y: =Parent.Height - 25
+      - Menu_3:
+          Control: CanvasComponent
+          ComponentName: Menu
+          Properties:
+            ChildTabPriority: =false
+            EnableChildFocus: =false
+            Height: =346
+            Itens: |-
+              =[{Texto: "Início", Icon: "Home"},{Texto: "Auditorias", Icon: "DocumentBulletList"},{Texto: "Cadastro", Icon: "Person"},{Texto: "Guias", Icon: "DocumentAdd"}]
+            Width: =61
+            Y: =45

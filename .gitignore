@@ -1,0 +1,32 @@
+﻿# Power Apps specific
+*.msapp
+*.msapp-old
+*.zip
+entropy.json
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+*.cache
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# VS Code
+.vscode/*
+*.code-workspace
+
+# Backup files
+*.backup
+*.bak
+*~
+
+# Authentication
+auth_profile.json
+*.auth
+
+# Environment variables
+.env

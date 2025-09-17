@@ -1,0 +1,635 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  TelaInicio:
+    Properties:
+      Fill: =RGBA(214, 221, 224, 1)
+      OnVisible: |-
+        =Set(Varfiltro, true); If(Entrou = false,Notify("Seja bem vindo "&User().FullName&"!", NotificationType.Success,1000));Set(Entrou,true);
+        Set(
+            VarAuditor,
+            LookUp(
+                GP02_auditores,
+                Login = First(
+                    Split(
+                        User().Email,
+                        "@"
+                    )
+                ).Value
+            )
+        );
+
+        Set(
+            VarJsonResponse,
+            QueryItens.Run(
+                Concat(
+                    Distinct(
+                        Filter(
+                            GP03_guiasdistribuidas,
+                            id_auditores.Login = VarAuditor.Login
+                        ),
+                        NroGSP
+                    ),
+                    Value,
+                    ","
+                )
+            ).jsonitens
+        );
+
+
+        ClearCollect(
+            ColJsonItens,
+            ForAll(
+                ParseJSON(VarJsonResponse) As Item,
+                {
+                    ChaveGEAP: Text(Index(Item, 1)),      // Posição 0 → Index 1
+                    NroGsp: Text(Index(Item, 2)),               // Posição 1 → Index 2
+                    NroFolha: Value(Index(Item, 3)),            // Posição 2 → Index 3
+                    NroItem: Value(Index(Item, 4)),             // Posição 3 → Index 4
+                    NroTpoItem: Value(Index(Item, 5)),          // Posição 4 → Index 5
+                    DtaAtendimento: DateTimeValue(Text(Index(Item, 11))),      // Posição 10 → Index 11
+                    NroServico: Text(Index(Item, 17)),          // Posição 16 → Index 17
+                    NmeServico: Text(Index(Item, 18)),          // Posição 17 → Index 18 (Descrição)
+                    QtdServico: Value(Text(Index(Item, 41)))/10000,         // Posição 40 → Index 41
+                    QtdServicoInformado: Value(Index(Item, 47))/10000, // Posição 46 → Index 47
+                    VlrUnitInformado: Value(Index(Item, 48))/10000,   // Posição 47 → Index 48
+                    VlrTotalInformado: Value(Index(Item, 49))/10000,  // Posição 48 → Index 49
+                    VlrCalculado: Value(Index(Item, 57))/10000,       // Posição 56 → Index 57
+                    VlrGlosado: Value(Index(Item, 60))/10000,           // Posição 59 → Index 60
+                    StaMatMed: Boolean(Index(Item, 62)),        // Posição 61 → Index 62
+                    NroCartao: Text(Index(Item, 67)),           // Posição 66 → Index 67
+                    NmeTipoItem: Text(Index(Item, 70)),         // Posição 69 → Index 70
+                    NmeGrpSIP: Text(Index(Item, 72)),           // Posição 71 → Index 72
+                    NmeSubGrpSIP: Text(Index(Item, 74)),        // Posição 73 → Index 74
+                    NmeGrpServico: Text(Index(Item, 75))        // Posição 74 → Index 75
+                }
+            )
+        )
+    Children:
+      - ImgLogo_4:
+          Control: Image@2.2.3
+          Properties:
+            Height: =34
+            Image: ='image-removebg-preview (2)'
+            Width: =108
+            X: =12
+            Y: =5
+      - ImgUsuario_4:
+          Control: Image@2.2.3
+          Properties:
+            Height: =34
+            Image: =User().Image
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Width: =37.79
+            X: =Parent.Width - 45
+            Y: =5
+      - TxtPagina_4:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Start
+            Height: =23
+            Size: =15.56
+            Text: ="Plataforma de Auditoria Digital"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =724
+            X: =133
+            Y: =10
+      - ContGaleria_4:
+          Control: GroupContainer@1.3.0
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.Semilight
+            Fill: =RGBA(0, 0, 0, 0.09)
+            Height: =Parent.Height - 45
+            RadiusBottomLeft: |+
+              =0
+            RadiusBottomRight: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width - 60
+            X: =61.13
+            Y: =45
+          Children:
+            - Container6:
+                Control: GroupContainer@1.3.0
+                Variant: ManualLayout
+                Properties:
+                  Fill: =RGBA(0, 81, 100, 1)
+                  Height: =160
+                  Width: =Parent.Width - 30
+                  X: =16
+                  Y: =12
+                Children:
+                  - TextCanvas8:
+                      Control: Text@0.0.51
+                      Properties:
+                        FontColor: =RGBA(255, 255, 255, 1)
+                        Height: =42
+                        Size: =30
+                        Text: |-
+                          =If(
+                              Hour(Now()) >= 6 && Hour(Now()) < 12, "Bom dia, ",
+                              Hour(Now()) >= 12 && Hour(Now()) < 18, "Boa tarde, ",
+                              Hour(Now()) >= 18 || Hour(Now()) < 6, "Boa noite, ",
+                              "Olá, "
+                          ) & User().FullName&"."
+                        Weight: ='TextCanvas.Weight'.Bold
+                        Width: =689
+                        X: =40
+                        Y: =32
+                  - TextCanvas9:
+                      Control: Text@0.0.51
+                      Properties:
+                        FontColor: =RGBA(255, 255, 255, 1)
+                        Height: =29
+                        Text: =Day(Today()) & " de " & Text(Today(), "mmmm") & " de " & Year(Today())
+                        Width: =359
+                        X: =40
+                        Y: =74
+            - Container7:
+                Control: GroupContainer@1.3.0
+                Variant: ManualLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: =Parent.Height - 160
+                  Width: =Parent.Width - 85
+                  X: =43
+                  Y: =144
+                Children:
+                  - TextCanvas7:
+                      Control: Text@0.0.51
+                      Properties:
+                        Height: =45
+                        Size: =26
+                        Text: =TabList1.Selected.Value
+                        Weight: ='TextCanvas.Weight'.Bold
+                        Width: =214
+                        X: =40
+                        Y: =20
+                  - Gallery4:
+                      Control: Gallery@2.15.0
+                      Variant: Vertical
+                      Group: Group2
+                      Properties:
+                        BorderStyle: =BorderStyle.None
+                        Height: =Parent.Height
+                        Items: |+
+                          =FirstN(
+                          Filter(GP03_guiasdistribuidas, id_auditores.Login = VarAuditor.Login),
+                          5)
+
+
+                        TemplateSize: =46
+                        Visible: =TabList1.Selected.Value = "Visão Geral"
+                        Width: =Parent.Width - 50
+                        X: =40
+                        Y: =353
+                      Children:
+                        - Container9:
+                            Control: GroupContainer@1.3.0
+                            Variant: ManualLayout
+                            Properties:
+                              Height: =39
+                              Width: =Parent.Width - 30
+                              X: =8
+                            Children:
+                              - TextCanvas13:
+                                  Control: Text@0.0.51
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.Center
+                                    Text: =ThisItem.NroGSP
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    X: =18
+                                    Y: =5
+                              - TextCanvas13_1:
+                                  Control: Text@0.0.51
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.Start
+                                    Text: |-
+                                      =With(
+                                          {
+                                              prestador: LookUp(
+                                                  GP05_prestadores, 
+                                                  NroContratado = ThisItem.NroPrestador
+                                              )
+                                          },
+                                          If(
+                                              IsBlank(prestador.NmeContratado),
+                                              "Prestador não encontrado",
+                                              prestador.NmeContratado
+                                          )
+                                      )
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    Width: =690
+                                    X: =121
+                                    Y: =5
+                              - ButtonCanvas7:
+                                  Control: Button@0.0.45
+                                  Properties:
+                                    BasePaletteColor: =RGBA(141, 229, 250, 1)
+                                    Height: =18
+                                    Icon: ="ChevronRight"
+                                    Layout: ='ButtonCanvas.Layout'.IconOnly
+                                    OnSelect: |-
+                                      =Set(SelectGuia, ThisItem);
+
+                                      Set(
+                                          SelectBeneficiario,
+                                          LookUp(
+                                              GP08_beneficiarios,
+                                              ChaveBeneficiario = SelectGuia.NroChave
+                                          )
+                                      );
+
+                                      Navigate(TelaGuia)
+                                    Width: =37
+                                    X: =Parent.Width - Self.Width - 10
+                                    Y: =12
+                              - TextCanvas13_2:
+                                  Control: Text@0.0.51
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.Start
+                                    Text: |-
+                                      ="Data de início: "&ThisItem.Dtainicio
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    Width: =216
+                                    X: =Parent.Width - Self.Width - 50
+                                    Y: =5
+                              - Container30:
+                                  Control: GroupContainer@1.3.0
+                                  Variant: ManualLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: |-
+                                      =Switch(
+                                          ThisItem.Situacao,
+                                          "Finalizado",
+                                          RGBA(
+                                              3,
+                                              46,
+                                              0,
+                                              1
+                                          ),
+                                          "Distribuido",
+                                          RGBA(
+                                              112,
+                                              84,
+                                              0,
+                                              1
+                                          ),
+                                          RGBA(
+                                              166,
+                                              75,
+                                              42,
+                                              1
+                                          )
+                                      )
+                                    Height: =39
+                                    Width: =18
+                  - TabList1:
+                      Control: TabList@2.2.31
+                      Properties:
+                        BasePaletteColor: =RGBA(141, 229, 250, 1)
+                        Items: =["Visão Geral", "Noticias", "Arquivos"]
+                        Size: ='TabList.Size'.Small
+                        X: =Parent.Width - Self.Width
+                        Y: =10
+                  - Gallery3:
+                      Control: Gallery@2.15.0
+                      Variant: Horizontal
+                      Group: Group2
+                      Properties:
+                        BorderStyle: =BorderStyle.None
+                        Height: =222
+                        Items: |-
+                          =[
+                              {Status: "Finalizado", Quantidade: 15},
+                              {Status: "Em auditoria", Quantidade: 23},
+                              {Status: "Distribuido", Quantidade: 8},
+                              {Status: "Devolvida", Quantidade: 12},
+                          ]
+                        ShowScrollbar: =false
+                        TemplateSize: =280
+                        Visible: =TabList1.Selected.Value = "Visão Geral"
+                        Width: =1162
+                        X: =40
+                        Y: =91
+                      Children:
+                        - Container8:
+                            Control: GroupContainer@1.3.0
+                            Variant: ManualLayout
+                            Properties:
+                              DropShadow: =DropShadow.Regular
+                              Height: =190
+                              Width: =272
+                              Y: =11
+                            Children:
+                              - Container8_1:
+                                  Control: GroupContainer@1.3.0
+                                  Variant: ManualLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: |-
+                                      =Switch(ThisItem.Status,
+                                      "Finalizado", RGBA(3, 46, 0, 1),
+                                      "Distribuido", RGBA(79, 90, 94, 1),
+                                      "Em auditoria", RGBA(112, 84, 0, 1)
+                                      )
+                                    Height: =30
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    Width: =272
+                                    Y: =2
+                                  Children:
+                                    - TextCanvas11:
+                                        Control: Text@0.0.51
+                                        Properties:
+                                          Align: ='TextCanvas.Align'.Center
+                                          FontColor: =RGBA(255, 255, 255, 1)
+                                          Height: =26
+                                          Text: =ThisItem.Status
+                                          Weight: ='TextCanvas.Weight'.Bold
+                                          Width: =272
+                                          Y: =4
+                                    - Icon2:
+                                        Control: Classic/Icon@2.5.0
+                                        Properties:
+                                          Color: =RGBA(255, 255, 255, 1)
+                                          Height: =30
+                                          Icon: =Icon.Information
+                                          Width: =19
+                                          X: =244
+                              - TextCanvas12:
+                                  Control: Text@0.0.51
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.Center
+                                    Height: =128
+                                    Size: =40
+                                    Text: |-
+                                      =CountIf(
+                                          Filter(
+                                              GP03_guiasdistribuidas, 
+                                              Situacao = ThisItem.Status,
+                                              id_auditores.Login = VarAuditor.Login
+                                          ), true
+                                      )
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    Weight: ='TextCanvas.Weight'.Bold
+                                    Width: =237
+                                    X: =20
+                                    Y: =44
+                  - TextCanvas10:
+                      Control: Text@0.0.51
+                      Group: Group2
+                      Properties:
+                        Size: =20
+                        Text: ="Resumo das suas auditorias"
+                        Visible: =TabList1.Selected.Value = "Visão Geral"
+                        Width: =261
+                        X: =40
+                        Y: =65
+                  - TextCanvas10_1:
+                      Control: Text@0.0.51
+                      Group: Group2
+                      Properties:
+                        Size: =20
+                        Text: ="Últimas auditorias"
+                        Visible: =TabList1.Selected.Value = "Visão Geral"
+                        Width: =261
+                        X: =40
+                        Y: =311
+                  - Image3:
+                      Control: Image@2.2.3
+                      Group: Group3
+                      Properties:
+                        Height: =373
+                        Image: |+
+                          =Last(GP11_noticias).Imagem1.Full
+                        ImagePosition: =ImagePosition.Fill
+                        RadiusBottomLeft: =5
+                        RadiusBottomRight: =5
+                        RadiusTopLeft: =5
+                        RadiusTopRight: =5
+                        Visible: =TabList1.Selected.Value = "Noticias"
+                        Width: =320
+                        X: =Parent.Width - Self.Width - 20
+                        Y: =65
+                  - TextCanvas18:
+                      Control: Text@0.0.51
+                      Group: Group3
+                      Properties:
+                        Height: =52
+                        Size: =20
+                        Text: |+
+                          =If(
+                              IsBlank(Gallery11.Selected.Titulo_noticia),
+                              Last(GP11_noticias).Titulo_noticia,
+                              Gallery11.Selected.Titulo_noticia
+                          )
+                        Visible: =TabList1.Selected.Value = "Noticias"
+                        Weight: ='TextCanvas.Weight'.Semibold
+                        Width: =825
+                        X: =40
+                        Y: =74
+                  - TextCanvas18_1:
+                      Control: Text@0.0.51
+                      Group: Group3
+                      Properties:
+                        Align: ='TextCanvas.Align'.Start
+                        FontColor: =RGBA(0, 0, 0, 1)
+                        Height: =354
+                        Size: =16
+                        Text: |+
+                          =If(
+                              IsBlank(Gallery11.Selected.Descricao),
+                              Last(GP11_noticias).Descricao,
+                              Gallery11.Selected.Descricao
+                          )
+                        VerticalAlign: =VerticalAlign.Top
+                        Visible: =TabList1.Selected.Value = "Noticias"
+                        Weight: ='TextCanvas.Weight'.Regular
+                        Width: =Parent.Width - Image3.Width - 70
+                        X: =40
+                        Y: =115
+                  - Gallery11:
+                      Control: Gallery@2.15.0
+                      Variant: Horizontal
+                      Group: Group3
+                      Properties:
+                        BorderStyle: =BorderStyle.None
+                        Height: =60
+                        Items: |-
+                          =FirstN(
+                              Sort(
+                                  GP11_noticias,
+                                  DtaNoticia,
+                                  SortOrder.Descending
+                              ),
+                              10
+                          )
+                        TemplateSize: =113
+                        Visible: =TabList1.Selected.Value = "Noticias"
+                        Width: =1150
+                        X: =40
+                        Y: =Parent.Height - Self.Height
+                      Children:
+                        - Container20:
+                            Control: GroupContainer@1.3.0
+                            Variant: ManualLayout
+                            Properties:
+                              Height: =40
+                              Width: =107
+                            Children:
+                              - ButtonCanvas10:
+                                  Control: Button@0.0.45
+                                  Properties:
+                                    Appearance: ='ButtonCanvas.Appearance'.Transparent
+                                    Text: |-
+                                      ="Noticia #"&ThisItem.PK_noticias
+                                    Y: =4
+                  - TextCanvas21:
+                      Control: Text@0.0.51
+                      Group: Group3
+                      Properties:
+                        FontItalic: =true
+                        Height: =20
+                        Text: ="Últimas noticias"
+                        Visible: =TabList1.Selected.Value = "Noticias"
+                        Width: =214
+                        X: =47
+                        Y: =Gallery11.Y - Self.Height
+                  - TextCanvas21_1:
+                      Control: Text@0.0.51
+                      Properties:
+                        Align: ='TextCanvas.Align'.End
+                        FontItalic: =true
+                        Height: =20
+                        Text: |-
+                          ="Responsavel: "&If(
+                              IsBlank(Gallery11.Selected.Responsavel.NomeAuditor),
+                              Last(GP11_noticias).Responsavel.NomeAuditor,
+                              Gallery11.Selected.Responsavel.NomeAuditor
+                          )&" || Data da públicação: "&If(
+                              IsBlank(Gallery11.Selected.DtaNoticia),
+                              Last(GP11_noticias).DtaNoticia,
+                              Gallery11.Selected.DtaNoticia)
+                        Visible: =TabList1.Selected.Value = "Noticias"
+                        Width: =499
+                        X: =Parent.Width - Self.Width - 20
+                        Y: =479
+                  - Gallery8:
+                      Control: Gallery@2.15.0
+                      Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                      Properties:
+                        Height: =469
+                        Items: =GP12_documentos
+                        TemplateSize: =82
+                        Visible: =TabList1.Selected.Value = "Arquivos"
+                        Width: =1150
+                        X: =40
+                        Y: =74
+                      Children:
+                        - Container41:
+                            Control: GroupContainer@1.3.0
+                            Variant: ManualLayout
+                            Properties:
+                              Height: =60
+                              Width: =446
+                              X: =5
+                              Y: =10
+                            Children:
+                              - TextCanvas45:
+                                  Control: Text@0.0.51
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.Center
+                                    Height: =37
+                                    Text: =ThisItem.Titulo
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    Width: =241
+                                    X: =59
+                                    Y: =12
+                              - InfoButtonCanvas2:
+                                  Control: InfoButton@0.0.32
+                                  Properties:
+                                    Content: =ThisItem.descricao
+                                    Height: =60
+                                    Width: =35
+                                    X: =9
+                              - ButtonCanvas33:
+                                  Control: Button@0.0.45
+                                  Properties:
+                                    Height: =35
+                                    Icon: ="ArrowDownload"
+                                    OnSelect: |+
+                                      =Download("https://dev-audicore.crm2.dynamics.com/api/data/v9.2/cr959_gp12_documentoses("& ThisItem.GP12_documentos&")/cr959_documento/$value")
+
+                                    Text: ="Download"
+                                    Width: =107
+                                    X: =325
+                                    Y: =14
+      - BotaoConfig_4:
+          Control: Button@0.0.45
+          Properties:
+            Appearance: ='ButtonCanvas.Appearance'.Transparent
+            Height: =45
+            Icon: ="Settings"
+            IconStyle: ='ButtonCanvas.IconStyle'.Outline
+            Layout: ='ButtonCanvas.Layout'.IconOnly
+            OnSelect: =Navigate(TelaConfiguracao, ScreenTransition.Fade)
+            Text: =
+            Width: =61.13
+            Y: |+
+              =Parent.Height - 100
+      - TxtConfig_4:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            Height: =16
+            Size: =11.11
+            Text: ="Config"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =61.13
+            Y: |+
+              =Parent.Height - 65
+      - Menu_1:
+          Control: CanvasComponent
+          ComponentName: Menu
+          Properties:
+            ChildTabPriority: =false
+            EnableChildFocus: =false
+            Height: =230
+            Itens: |-
+              =[{Texto: "Início", Icon: "Home"},{Texto: "Auditorias", Icon: "DocumentBulletList"},{Texto: "Cadastro", Icon: "Person"},{Texto: "Guias", Icon: "DocumentAdd"}]
+            Width: =61
+            Y: =45
+      - BotaoConfig_8:
+          Control: Button@0.0.45
+          Properties:
+            Appearance: ='ButtonCanvas.Appearance'.Transparent
+            Height: =45
+            Icon: ="ArrowExit"
+            IconStyle: ='ButtonCanvas.IconStyle'.Outline
+            Layout: ='ButtonCanvas.Layout'.IconOnly
+            OnSelect: =Navigate(TelaLogin, ScreenTransition.Fade); Reset(Senha)
+            Text: =
+            Width: =61.13
+            Y: =Parent.Height - 50
+      - TxtConfig_8:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            Height: =16
+            Size: =11.11
+            Text: ="Sair"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =61.13
+            Y: =Parent.Height - Self.Height

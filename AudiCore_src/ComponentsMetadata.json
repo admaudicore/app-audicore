@@ -1,0 +1,11 @@
+{
+  "Components": [
+    {
+      "Name": "Menu",
+      "TemplateName": "4caa72cb4f6141b9a1d0f76330721ecc",
+      "Description": "",
+      "AllowCustomization": true,
+      "AllowAccessToGlobals": true
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  TelaIA:
+    Properties:
+      Fill: =RGBA(214, 221, 224, 1)
+      OnVisible: |-
+        =Set(Varfiltro, true); Set(VarIA, {valor: true})
+    Children:
+      - BotaoConfig_10:
+          Control: Button@0.0.45
+          Properties:
+            Appearance: ='ButtonCanvas.Appearance'.Transparent
+            Height: =45
+            Icon: ="Settings"
+            IconStyle: ='ButtonCanvas.IconStyle'.Outline
+            Layout: ='ButtonCanvas.Layout'.IconOnly
+            OnSelect: =Navigate(TelaConfiguracao, ScreenTransition.Fade)
+            Text: =
+            Width: =61.13
+            Y: =Parent.Height - 60
+      - TxtConfig_10:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            Height: =16
+            Size: =11.11
+            Text: ="Config"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =61.13
+            Y: =Parent.Height - 25
+      - ImgUsuario_9:
+          Control: Image@2.2.3
+          Properties:
+            Height: =34
+            Image: =User().Image
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Width: =37.79
+            X: =Parent.Width - 45
+            Y: =5
+      - ImgLogo_9:
+          Control: Image@2.2.3
+          Properties:
+            Height: =34
+            Image: ='image-removebg-preview (2)'
+            Width: =108
+            X: =12
+            Y: =5
+      - BotaoFiltro_5:
+          Control: Button@0.0.45
+          Properties:
+            Appearance: ='ButtonCanvas.Appearance'.Transparent
+            Icon: =If(Varfiltro, "ChevronUp", "ChevronDown")
+            OnSelect: =Set(Varfiltro, !Varfiltro)
+            Text: ="Filtros"
+            X: =Parent.Width - 150
+            Y: =7
+      - TxtPagina_9:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Start
+            Height: =23
+            Size: =15.56
+            Text: ="Plataforma de Auditoria Digital"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =724
+            X: =133
+            Y: =10
+      - ContGaleria_8:
+          Control: GroupContainer@1.3.0
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.Semilight
+            Fill: =RGBA(0, 0, 0, 0.09)
+            Height: =Parent.Height - 45
+            RadiusBottomLeft: |+
+              =0
+            RadiusBottomRight: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width - 60
+            X: =61.13
+            Y: =45
+          Children:
+            - Container46:
+                Control: GroupContainer@1.3.0
+                Variant: ManualLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: =159
+                  Visible: =IApensando.valor
+                  Width: =
+                  X: =Parent.Width/2 - Self.Width/2
+                  Y: =Parent.Height/2 - Self.Height/2
+                Children:
+                  - Image4:
+                      Control: Image@2.2.3
+                      Properties:
+                        Height: =70
+                        Image: ='brain (1)'
+                        Width: =70
+                        X: =43
+                        Y: =22
+                  - TextCanvas46:
+                      Control: Text@0.0.51
+                      Properties:
+                        Align: ='TextCanvas.Align'.Center
+                        Height: =61
+                        Text: ="Aguarde, estamos processando os dados..."
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =155
+                        X: =1
+                        Y: =80
+            - Gallery13:
+                Control: Gallery@2.15.0
+                Variant: Vertical
+                Properties:
+                  Height: =Parent.Height
+                  Items: =ColecaoIaGlosa
+                  TemplateSize: =102
+                  Width: =Parent.Width
+                Children:
+                  - Container42:
+                      Control: GroupContainer@1.3.0
+                      Variant: ManualLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Height: =97
+                        Width: =Parent.Width - 10
+                      Children:
+                        - TextCanvas51_1:
+                            Control: Text@0.0.51
+                            Properties:
+                              Height: =26
+                              Text: =ThisItem.SugestaoGlosa
+                              VerticalAlign: =VerticalAlign.Middle
+                              Weight: ='TextCanvas.Weight'.Bold
+                              Width: =135
+                              X: =18
+                              Y: =54
+                        - ButtonCanvas36:
+                            Control: Button@0.0.45
+                            Properties:
+                              OnSelect: =
+                              Text: ="Aceitar"
+                              X: =Parent.Width - Self.Width - 10
+                              Y: =33
+                        - TextInputCanvas8:
+                            Control: TextInput@0.0.54
+                            Properties:
+                              Height: =28
+                              Value: =ThisItem.NroServico
+                              Width: =135
+                              X: =12
+                              Y: =20
+                        - TextInputCanvas9:
+                            Control: TextInput@0.0.54
+                            Properties:
+                              Height: =51
+                              Mode: ='TextInputCanvas.Mode'.Multiline
+                              Value: =ThisItem.MotivoGlosa
+                              Width: =Parent.Width - 300
+                              X: =160
+                              Y: =36
+                        - TextInputCanvas8_1:
+                            Control: TextInput@0.0.54
+                            Properties:
+                              Height: =25
+                              Value: =LookUp(GP07_itensguia As a, a.NroServico = ThisItem.NroServico, a.NmeServico)
+                              Width: =Parent.Width - 300
+                              X: =160
+                              Y: =8
+            - Container5_5:
+                Control: GroupContainer@1.3.0
+                Variant: ManualLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: =Parent.Height - 20
+                  Visible: =VarIA.valor
+                  Width: =Parent.Width - 20
+                  X: =8
+                  Y: =12
+                Children:
+                  - Container43:
+                      Control: GroupContainer@1.3.0
+                      Variant: ManualLayout
+                      Properties:
+                        Fill: =RGBA(0, 0, 0, 0.54)
+                        Height: =Parent.Height
+                        Width: =Parent.Width
+                      Children:
+                        - Container45:
+                            Control: GroupContainer@1.3.0
+                            Variant: ManualLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              Height: =334
+                              Width: =645
+                              X: =Parent.Width/2 - Self.Width/2
+                              Y: =Parent.Height/2 - Self.Height/2
+                            Children:
+                              - TextCanvas30:
+                                  Control: Text@0.0.51
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.Center
+                                    Height: =89
+                                    Size: =18
+                                    Text: |-
+                                      ="Selecione um documento para iniciar a auditoria com Inteligência Artificial: pedido médico, relatório, guia ou outro comprovante de atendimento."
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    Weight: ='TextCanvas.Weight'.Bold
+                                    Width: =598
+                                    X: =20
+                                    Y: =15
+                              - UploadedImage2:
+                                  Control: Image@2.2.3
+                                  Group: AddMediaWithImage2
+                                  Properties:
+                                    Height: =173
+                                    Image: =If(IsBlank(AddMediaButton2.Media), SampleImage, AddMediaButton2.Media)
+                                    Width: =201
+                                    X: =218
+                                    Y: =104
+                              - AddMediaButton2:
+                                  Control: AddMedia@2.2.1
+                                  Group: AddMediaWithImage2
+                                  Properties:
+                                    ChangePictureText: ="Alterar"
+                                    Height: =69
+                                    Size: =10
+                                    Text: ="Clique para adicionar o documento."
+                                    Width: =103
+                                    X: =267
+                                    Y: =156
+                              - ButtonCanvas35:
+                                  Control: Button@0.0.45
+                                  Properties:
+                                    DisplayMode: |+
+                                      =If(IsBlank(AddMediaButton2.Media), DisplayMode.Disabled, DisplayMode.Edit)
+                                    Height: =31
+                                    OnSelect: |-
+                                      =Set(IApensando,{valor: true});
+                                      Set(VarIA, {valor: false});
+                                      ClearCollect(
+                                          ColecaoIaGlosa,
+                                          AvaliaçãoAuditoria.Predict(SelectGuia.NroGSP,AddMediaButton2.Media).StructuredOutput.itensAnalise
+                                      );
+                                      Set(IApensando,{valor: false});
+                                      Reset(AddMediaButton2)
+                                    Text: ="Gerar por IA"
+                                    Width: =136
+                                    X: =495
+                                    Y: =290
+                              - ButtonCanvas37:
+                                  Control: Button@0.0.45
+                                  Properties:
+                                    Appearance: ='ButtonCanvas.Appearance'.Transparent
+                                    Icon: ="Dismiss"
+                                    OnSelect: =Reset(AddMediaButton2)
+                                    Text: ="Limpar"
+                                    X: =387
+                                    Y: =290
+      - Menu_10:
+          Control: CanvasComponent
+          ComponentName: Menu
+          Properties:
+            Height: =346
+            Itens: |-
+              =[{Texto: "Início", Icon: "Home"},{Texto: "Auditorias", Icon: "DocumentBulletList"},{Texto: "Cadastro", Icon: "Person"},{Texto: "Guias", Icon: "DocumentAdd"}]
+            Width: =61
+            Y: =45

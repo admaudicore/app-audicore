@@ -1,0 +1,258 @@
+{
+  "QualifiedValues": [
+    {
+      "Namespace": "GP01_auditoria (Formulários)",
+      "Kind": "default.cds_cr959_gp01_auditoria_forms",
+      "Values": {
+        "Informações": "76d6546e-0295-4172-8a76-d8ff6b5c2a5a"
+      }
+    },
+    {
+      "Namespace": "GP02_auditores (Formulários)",
+      "Kind": "default.cds_cr959_gp02_auditores_forms",
+      "Values": {
+        "Informações": "ef9cf914-ea60-4e11-b2e1-5fb4f1818e4b"
+      }
+    },
+    {
+      "Namespace": "GP03_guiasdistribuidas (Formulários)",
+      "Kind": "default.cds_cr959_gp03_guiasdistribuidas_forms",
+      "Values": {
+        "Informações": "cb35ca88-d31d-4eb0-8820-f9b5b48319b9"
+      }
+    },
+    {
+      "Namespace": "GP04_glosas (Formulários)",
+      "Kind": "default.cds_cr959_gp04_glosas_forms",
+      "Values": {
+        "Informações": "41500da7-2768-4a83-8b49-eec72e8f64f0"
+      }
+    },
+    {
+      "Namespace": "GP05_prestadores (Formulários)",
+      "Kind": "default.cds_cr959_gp05_prestadores_forms",
+      "Values": {
+        "Informações": "0a3160e3-732f-4f0d-93a3-7c1623f6052b"
+      }
+    },
+    {
+      "Namespace": "GP06_guiasgeral (Formulários)",
+      "Kind": "default.cds_cr959_gp06_guiasgeral_forms",
+      "Values": {
+        "Informações": "c972a31f-f942-475b-822d-b01747abf66a"
+      }
+    },
+    {
+      "Namespace": "GP07_itensguia (Formulários)",
+      "Kind": "default.cds_cr959_gp07_itensguia_forms",
+      "Values": {
+        "Informações": "afb5c637-7c2c-428c-a01d-72491824f5ce"
+      }
+    },
+    {
+      "Namespace": "GP08_beneficiarios (Formulários)",
+      "Kind": "default.cds_cr959_gp08_beneficiarios_forms",
+      "Values": {
+        "Informações": "438b4691-1640-40f9-88a3-9f080f3e9e73"
+      }
+    },
+    {
+      "Namespace": "GP09_anexos (Formulários)",
+      "Kind": "default.cds_cr959_gp09_anexos_forms",
+      "Values": {
+        "Informações": "9e530963-67c3-4c2f-979e-d39b436b9ca0"
+      }
+    },
+    {
+      "Namespace": "GP10_empresa (Formulários)",
+      "Kind": "default.cds_cr959_gp10_empresa_forms",
+      "Values": {
+        "Informações": "fefdbf08-a738-4149-86ce-af6fa051f024"
+      }
+    },
+    {
+      "Namespace": "GP11_noticias (Formulários)",
+      "Kind": "default.cds_cr959_gp11_noticias_forms",
+      "Values": {
+        "Informações": "d7705b12-9de4-4fd9-890f-d7481c52fcd2"
+      }
+    },
+    {
+      "Namespace": "GP12_documentos (Formulários)",
+      "Kind": "default.cds_cr959_gp12_documentos_forms",
+      "Values": {
+        "Informações": "477a0643-ba72-4181-bc7f-d5c6c0f77722"
+      }
+    },
+    {
+      "Namespace": "GP13_localidade (Formulários)",
+      "Kind": "default.cds_cr959_gp13_localidade_forms",
+      "Values": {
+        "Informações": "05e35f15-289e-40f9-b463-b41b4391d011"
+      }
+    },
+    {
+      "Namespace": "GP14_login (Formulários)",
+      "Kind": "default.cds_cr959_gp14_login_forms",
+      "Values": {
+        "Informações": "3d9c315e-97fe-4969-aa60-ccbee30143fa"
+      }
+    },
+    {
+      "Namespace": "GP16_guiasdevolvidas (Formulários)",
+      "Kind": "default.cds_cr959_gp16_guiasdevolvidas_forms",
+      "Values": {
+        "Informações": "fab38334-7b31-4752-afcd-ff8364d6ad9a"
+      }
+    },
+    {
+      "Namespace": "GP17_ticket (Formulários)",
+      "Kind": "default.cds_new_gp17_ticket_forms",
+      "Values": {
+        "Informações": "59dbf3d9-825d-4963-b9ad-e4d8bd5bb5c3"
+      }
+    },
+    {
+      "Namespace": "GP18_tramite (Formulários)",
+      "Kind": "default.cds_new_gp18_tramite_forms",
+      "Values": {
+        "Informações": "a969b3df-4cf0-4eed-b2c5-895ce2616065"
+      }
+    },
+    {
+      "Namespace": "003_gld_contratado.contratado (Formulários)",
+      "Kind": "9c240c1b-8694-e27e-992c-1b7f25d324e6_new__gld_contratadocontratado_forms",
+      "Values": {
+        "Informações": "923ed6b3-130a-4178-ba71-7b8475fd7dac"
+      }
+    },
+    {
+      "Namespace": "GP06_guiasgeral_1 (Formulários)",
+      "Kind": "9c240c1b-8694-e27e-992c-1b7f25d324e6_cr959_gp06_guiasgeral_forms",
+      "Values": {
+        "Informações": "c972a31f-f942-475b-822d-b01747abf66a"
+      }
+    },
+    {
+      "Namespace": "003_gld_cadastro_cliente.vw_beneficiario (Formulários)",
+      "Kind": "9c240c1b-8694-e27e-992c-1b7f25d324e6_new__gld_cadastro_clientevw_beneficiario_forms",
+      "Values": {
+        "Informações": "fda83abe-9686-414c-b7ee-f2de20ce7889"
+      }
+    },
+    {
+      "Namespace": "003_gld_guias.guia_cabecalho (Formulários)",
+      "Kind": "9c240c1b-8694-e27e-992c-1b7f25d324e6_new__gld_guiasguia_cabecalho_forms",
+      "Values": {}
+    },
+    {
+      "Namespace": "003_gld_guias.itens_detalhes (Formulários)",
+      "Kind": "9c240c1b-8694-e27e-992c-1b7f25d324e6_new__gld_guiasitens_detalhes_forms",
+      "Values": {
+        "Informações": "8ae02245-2284-4203-ba75-d37df277b006"
+      }
+    },
+    {
+      "Namespace": "003_gld_guias.guia_cabecalho_1 (Formulários)",
+      "Kind": "default.cds_new__gld_guiasguia_cabecalho_forms",
+      "Values": {
+        "Informações": "0ecbe58f-f9c4-4864-8f3e-f2ea670a35f8"
+      }
+    },
+    {
+      "Namespace": "Usuários (Formulários)",
+      "Kind": "default.cds_systemuser_forms",
+      "Values": {
+        "Usuário": "c2cd9e55-d4b4-4b55-9951-16ead79643e5",
+        "Informações": "094fb08a-77bb-49e0-b7ea-8dbddfd01294",
+        "Formulário de Bloco de Hierarquia do Usuário": "c68d6c09-d7a7-4959-8d0f-44b8cff9b452",
+        "Formulário de usuário – Negócios": "c2413504-7eb2-4c59-a087-95d819866114",
+        "Usuário do Aplicativo": "d26924ef-4d80-46f7-ab1d-e6ae80a54ce8"
+      }
+    },
+    {
+      "Namespace": "GP12_documentos (Formulários)1",
+      "Kind": "9c240c1b-8694-e27e-992c-1b7f25d324e6_cr959_gp12_documentos_forms",
+      "Values": {
+        "Informações": "477a0643-ba72-4181-bc7f-d5c6c0f77722"
+      }
+    },
+    {
+      "Namespace": "GP14_login (Formulários)1",
+      "Kind": "9c240c1b-8694-e27e-992c-1b7f25d324e6_cr959_gp14_login_forms",
+      "Values": {
+        "Informações": "3d9c315e-97fe-4969-aa60-ccbee30143fa"
+      }
+    },
+    {
+      "Namespace": "GP02_auditores_1 (Formulários)",
+      "Kind": "9c240c1b-8694-e27e-992c-1b7f25d324e6_cr959_gp02_auditores_forms",
+      "Values": {
+        "Informações": "ef9cf914-ea60-4e11-b2e1-5fb4f1818e4b"
+      }
+    },
+    {
+      "Namespace": "GP13_localidade (Formulários)1",
+      "Kind": "9c240c1b-8694-e27e-992c-1b7f25d324e6_cr959_gp13_localidade_forms",
+      "Values": {
+        "Informações": "8412f342-3436-4ab5-8771-a27a07c5f124"
+      }
+    },
+    {
+      "Namespace": "GP13_localidade (Formulários)11",
+      "Kind": "default.cds_cr959_gp13_localidade_forms",
+      "Values": {
+        "Informações": "05e35f15-289e-40f9-b463-b41b4391d011"
+      }
+    },
+    {
+      "Namespace": "GP13_localidade (Formulários)2",
+      "Kind": "default.cds_cr959_gp13_localidade_forms",
+      "Values": {
+        "Informações": "05e35f15-289e-40f9-b463-b41b4391d011"
+      }
+    },
+    {
+      "Namespace": "GP13_localidade (Formulários)3",
+      "Kind": "default.cds_cr959_gp13_localidade_forms",
+      "Values": {
+        "Informações": "05e35f15-289e-40f9-b463-b41b4391d011"
+      }
+    },
+    {
+      "Namespace": "GP14_login (Formulários)11",
+      "Kind": "default.cds_cr959_gp14_login_forms",
+      "Values": {
+        "Informações": "3d9c315e-97fe-4969-aa60-ccbee30143fa"
+      }
+    },
+    {
+      "Namespace": "GP14_login (Formulários)2",
+      "Kind": "default.cds_cr959_gp14_login_forms",
+      "Values": {
+        "Informações": "3d9c315e-97fe-4969-aa60-ccbee30143fa"
+      }
+    },
+    {
+      "Namespace": "GP12_documentos (Formulários)11",
+      "Kind": "default.cds_cr959_gp12_documentos_forms",
+      "Values": {
+        "Informações": "477a0643-ba72-4181-bc7f-d5c6c0f77722"
+      }
+    },
+    {
+      "Namespace": "GP17_Tickets (Formulários)",
+      "Kind": "9c240c1b-8694-e27e-992c-1b7f25d324e6_new_gp17_tickets_forms",
+      "Values": {
+        "Informações": "61d53ea6-3190-49b7-af5b-d9251f676722"
+      }
+    },
+    {
+      "Namespace": "003_gld_contratado.contratado (Formulários)1",
+      "Kind": "default.cds_new__gld_contratadocontratado_forms",
+      "Values": {
+        "Informações": "923ed6b3-130a-4178-ba71-7b8475fd7dac"
+      }
+    }
+  ]
+}

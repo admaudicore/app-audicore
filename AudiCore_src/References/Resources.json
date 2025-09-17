@@ -1,0 +1,172 @@
+{
+  "Resources": [
+    {
+      "Name": "SampleImage",
+      "Schema": "i",
+      "IsSampleData": true,
+      "IsWritable": false,
+      "Type": "ResourceInfo",
+      "FileName": "/ctrllib/image/images/SampleImage.svg",
+      "Path": "/ctrllib/image/images/SampleImage.svg",
+      "Content": "Image",
+      "ResourceKind": "Uri",
+      "RootPath": "ms-appx:///ctrllib/image/images/SampleImage.svg"
+    },
+    {
+      "Name": "image-removebg-preview (2)",
+      "Schema": "i",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ResourceInfo",
+      "FileName": "02eeee31-4179-4ac4-84b3-4957cdeb42d2.png",
+      "Path": "Assets\\Images\\02eeee31-4179-4ac4-84b3-4957cdeb42d2.png",
+      "Content": "Image",
+      "ResourceKind": "LocalFile",
+      "RootPath": "https://dsprdil102sbr.blob.core.windows.net/55778a92-d703-407c-a2d2-a68f923630ec-1/resource/MDJlZWVlMzEtNDE3OS00YWM0LTg0YjMtNDk1N2NkZWI0MmQy.png?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2025-09-16T16%3A57%3A06Z&ske=2025-09-17T17%3A12%3A06Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2025-09-17T17%3A12%3A06Z&sr=b&sp=r&sig=%2FNzHz5iyxC2y8qXhYvHUM%2FmhPTYcxexwiCFIk%2FusQ4k%3D"
+    },
+    {
+      "Name": "icons8-letras-miúdas",
+      "Schema": "i",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ResourceInfo",
+      "FileName": "5832ffb6-b9d6-4a8c-8429-47f7224e127c.gif",
+      "Path": "Assets\\Images\\5832ffb6-b9d6-4a8c-8429-47f7224e127c.gif",
+      "Content": "Image",
+      "ResourceKind": "LocalFile",
+      "RootPath": "https://dsprdil102sbr.blob.core.windows.net/55778a92-d703-407c-a2d2-a68f923630ec-1/resource/NTgzMmZmYjYtYjlkNi00YThjLTg0MjktNDdmNzIyNGUxMjdj.gif?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2025-09-16T16%3A57%3A06Z&ske=2025-09-17T17%3A12%3A06Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2025-09-17T17%3A12%3A06Z&sr=b&sp=r&sig=P%2BBugiDp%2FlzDn3zKdB1ITkdWauNfbObamNuR%2FWg1%2FA0%3D"
+    },
+    {
+      "Name": "Duvidas",
+      "Schema": "i",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ResourceInfo",
+      "FileName": "18765448-8d72-4573-a9f8-2339d31c7c82.png",
+      "Path": "Assets\\Images\\18765448-8d72-4573-a9f8-2339d31c7c82.png",
+      "Content": "Image",
+      "ResourceKind": "LocalFile",
+      "RootPath": "https://dsprdil102sbr.blob.core.windows.net/55778a92-d703-407c-a2d2-a68f923630ec-1/resource/MTg3NjU0NDgtOGQ3Mi00NTczLWE5ZjgtMjMzOWQzMWM3Yzgy.png?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2025-09-16T16%3A57%3A06Z&ske=2025-09-17T17%3A12%3A06Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2025-09-17T17%3A12%3A06Z&sr=b&sp=r&sig=Km4vUwKTsqvLQQYKzOyuGWN5MxgwssIYThP%2BNUulaGA%3D"
+    },
+    {
+      "Name": "CadastrarNoticias",
+      "Schema": "i",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ResourceInfo",
+      "FileName": "4af4199c-7899-45e6-90ff-307b14d772ce.png",
+      "Path": "Assets\\Images\\4af4199c-7899-45e6-90ff-307b14d772ce.png",
+      "Content": "Image",
+      "ResourceKind": "LocalFile",
+      "RootPath": "https://dsprdil102sbr.blob.core.windows.net/55778a92-d703-407c-a2d2-a68f923630ec-1/resource/NGFmNDE5OWMtNzg5OS00NWU2LTkwZmYtMzA3YjE0ZDc3MmNl.png?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2025-09-16T16%3A57%3A06Z&ske=2025-09-17T17%3A12%3A06Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2025-09-17T17%3A12%3A06Z&sr=b&sp=r&sig=ovVOb1JR3ayswKdoWl%2F3wvJcglGZrQ7hZg5p%2FnwHQ7Y%3D"
+    },
+    {
+      "Name": "CadastrarCargos",
+      "Schema": "i",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ResourceInfo",
+      "FileName": "eff6644d-e924-44f6-8e17-610de1ab1553.png",
+      "Path": "Assets\\Images\\eff6644d-e924-44f6-8e17-610de1ab1553.png",
+      "Content": "Image",
+      "ResourceKind": "LocalFile",
+      "RootPath": "https://dsprdil102sbr.blob.core.windows.net/55778a92-d703-407c-a2d2-a68f923630ec-1/resource/ZWZmNjY0NGQtZTkyNC00NGY2LThlMTctNjEwZGUxYWIxNTUz.png?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2025-09-16T16%3A57%3A06Z&ske=2025-09-17T17%3A12%3A06Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2025-09-17T17%3A12%3A06Z&sr=b&sp=r&sig=MJjZq7eokcFl5Hfy3oY5xUlOzK8jAaymUW1o1cKsAAE%3D"
+    },
+    {
+      "Name": "CadastrarEmpresas",
+      "Schema": "i",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ResourceInfo",
+      "FileName": "07f871f8-1cf8-4e24-b3be-d39281a5cf5e.png",
+      "Path": "Assets\\Images\\07f871f8-1cf8-4e24-b3be-d39281a5cf5e.png",
+      "Content": "Image",
+      "ResourceKind": "LocalFile",
+      "RootPath": "https://dsprdil102sbr.blob.core.windows.net/55778a92-d703-407c-a2d2-a68f923630ec-1/resource/MDdmODcxZjgtMWNmOC00ZTI0LWIzYmUtZDM5MjgxYTVjZjVl.png?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2025-09-16T16%3A57%3A06Z&ske=2025-09-17T17%3A12%3A06Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2025-09-17T17%3A12%3A06Z&sr=b&sp=r&sig=UGIG0anUvI5OwWYnh%2FAkO775Qk5AfrJSDRyqL4%2FIGqE%3D"
+    },
+    {
+      "Name": "OperacoesLote",
+      "Schema": "i",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ResourceInfo",
+      "FileName": "cb03d498-34f3-40b3-9c1b-62382d82ac69.png",
+      "Path": "Assets\\Images\\cb03d498-34f3-40b3-9c1b-62382d82ac69.png",
+      "Content": "Image",
+      "ResourceKind": "LocalFile",
+      "RootPath": "https://dsprdil102sbr.blob.core.windows.net/55778a92-d703-407c-a2d2-a68f923630ec-1/resource/Y2IwM2Q0OTgtMzRmMy00MGIzLTljMWItNjIzODJkODJhYzY5.png?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2025-09-16T16%3A57%3A06Z&ske=2025-09-17T17%3A12%3A06Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2025-09-17T17%3A12%3A06Z&sr=b&sp=r&sig=8hAXCmI%2BKKjYBxzbY55%2Bgt2IozNsCTUr3niwbKXkSJo%3D"
+    },
+    {
+      "Name": "OperacoesProgramadas",
+      "Schema": "i",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ResourceInfo",
+      "FileName": "ca0c207a-eda8-427e-8392-c073a20575c0.png",
+      "Path": "Assets\\Images\\ca0c207a-eda8-427e-8392-c073a20575c0.png",
+      "Content": "Image",
+      "ResourceKind": "LocalFile",
+      "RootPath": "https://dsprdil102sbr.blob.core.windows.net/55778a92-d703-407c-a2d2-a68f923630ec-1/resource/Y2EwYzIwN2EtZWRhOC00MjdlLTgzOTItYzA3M2EyMDU3NWMw.png?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2025-09-16T16%3A57%3A06Z&ske=2025-09-17T17%3A12%3A06Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2025-09-17T17%3A12%3A06Z&sr=b&sp=r&sig=7OxTA3UFnyxXgIaS3ULXGLbCadLeoQwbfA5vaYYQYLc%3D"
+    },
+    {
+      "Name": "Cadastroarquivos",
+      "Schema": "i",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ResourceInfo",
+      "FileName": "fd6f7e66-41df-4297-86e7-3539fef112e1.png",
+      "Path": "Assets\\Images\\fd6f7e66-41df-4297-86e7-3539fef112e1.png",
+      "Content": "Image",
+      "ResourceKind": "LocalFile",
+      "RootPath": "https://dsprdil102sbr.blob.core.windows.net/55778a92-d703-407c-a2d2-a68f923630ec-1/resource/ZmQ2ZjdlNjYtNDFkZi00Mjk3LTg2ZTctMzUzOWZlZjExMmUx.png?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2025-09-16T16%3A57%3A06Z&ske=2025-09-17T17%3A12%3A06Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2025-09-17T17%3A12%3A06Z&sr=b&sp=r&sig=ZFHfJUAnVnWCvy4lxHhveF%2Bgina5%2BWLOsjKMZhuTFxA%3D"
+    },
+    {
+      "Name": "image",
+      "Schema": "i",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ResourceInfo",
+      "FileName": "e2e633b1-d4c5-49c0-85b2-61ca0356d22d.png",
+      "Path": "Assets\\Images\\e2e633b1-d4c5-49c0-85b2-61ca0356d22d.png",
+      "Content": "Image",
+      "ResourceKind": "LocalFile",
+      "RootPath": "https://dsprdil102sbr.blob.core.windows.net/55778a92-d703-407c-a2d2-a68f923630ec-1/resource/ZTJlNjMzYjEtZDRjNS00OWMwLTg1YjItNjFjYTAzNTZkMjJk.png?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2025-09-16T16%3A57%3A06Z&ske=2025-09-17T17%3A12%3A06Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2025-09-17T17%3A12%3A06Z&sr=b&sp=r&sig=g3usPDngBOB3Z6lMrF7xk0W8cwy6wXLvZOGbFptBq0w%3D"
+    },
+    {
+      "Name": "images",
+      "Schema": "i",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ResourceInfo",
+      "FileName": "93ca7427-c734-4916-b327-607e430c00bc.jpeg",
+      "Path": "Assets\\Images\\93ca7427-c734-4916-b327-607e430c00bc.jpeg",
+      "Content": "Image",
+      "ResourceKind": "LocalFile",
+      "RootPath": "https://dsprdil102sbr.blob.core.windows.net/55778a92-d703-407c-a2d2-a68f923630ec-1/resource/OTNjYTc0MjctYzczNC00OTE2LWIzMjctNjA3ZTQzMGMwMGJj.jpeg?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2025-09-16T16%3A57%3A06Z&ske=2025-09-17T17%3A12%3A06Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2025-09-17T17%3A12%3A06Z&sr=b&sp=r&sig=luOHZvxpLvWdc9GygE6YPcGkFU51aZ5ak5f%2F8n%2FyYTg%3D"
+    },
+    {
+      "Name": "images (1)",
+      "Schema": "i",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ResourceInfo",
+      "FileName": "3dbfbe50-6d68-4185-b71a-a2fc3e3084ca.jpeg",
+      "Path": "Assets\\Images\\3dbfbe50-6d68-4185-b71a-a2fc3e3084ca.jpeg",
+      "Content": "Image",
+      "ResourceKind": "LocalFile",
+      "RootPath": "https://dsprdil102sbr.blob.core.windows.net/55778a92-d703-407c-a2d2-a68f923630ec-1/resource/M2RiZmJlNTAtNmQ2OC00MTg1LWI3MWEtYTJmYzNlMzA4NGNh.jpeg?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2025-09-16T16%3A57%3A06Z&ske=2025-09-17T17%3A12%3A06Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2025-09-17T17%3A12%3A06Z&sr=b&sp=r&sig=N0LLGv9rsdBgsajJk54KjcPypkiTq%2BrJ%2F0q%2Bh4ANibA%3D"
+    },
+    {
+      "Name": "brain (1)",
+      "Schema": "i",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ResourceInfo",
+      "FileName": "eaa04e94-71ef-4ae2-a968-09f864d4be60.gif",
+      "Path": "Assets\\Images\\eaa04e94-71ef-4ae2-a968-09f864d4be60.gif",
+      "Content": "Image",
+      "ResourceKind": "LocalFile",
+      "RootPath": "https://dsprdil102sbr.blob.core.windows.net/55778a92-d703-407c-a2d2-a68f923630ec-1/resource/ZWFhMDRlOTQtNzFlZi00YWUyLWE5NjgtMDlmODY0ZDRiZTYw.gif?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2025-09-16T16%3A57%3A06Z&ske=2025-09-17T17%3A12%3A06Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2025-09-17T17%3A12%3A06Z&sr=b&sp=r&sig=G%2BwcBX3Bu7DUo4pQ5vAAhcUSAQISsfIK0bOKoGm5hzs%3D"
+    }
+  ]
+}

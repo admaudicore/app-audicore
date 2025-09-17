@@ -1,0 +1,84 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+ComponentDefinitions:
+  Menu:
+    DefinitionType: CanvasComponent
+    AccessAppScope: true
+    CustomProperties:
+      Itens:
+        PropertyKind: Input
+        DisplayName: Itens
+        Description: Uma propriedade personalizada
+        DataType: Table
+        Default: |-
+          =Table({SampleStringField: "SampleText", SampleNumberField: 10, SampleBooleanField: true})
+    Children:
+      - Gallery5_8:
+          Control: Gallery@2.15.0
+          Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+          Properties:
+            BorderStyle: =BorderStyle.None
+            Default: =SelectMenu
+            Height: =327
+            Items: |-
+              =[{Texto: "Início", Icon: "Home"},{Texto: "Auditorias", Icon: "DocumentBulletList"},{Texto: "Cadastro", Icon: "Person"},{Texto: "Guias", Icon: "DocumentAdd"},{Texto: "Voltar", Icon: "ArrowReset"}]
+            TemplateSize: =56
+            Width: =61
+          Children:
+            - TxtCadastro_13:
+                Control: Text@0.0.51
+                Properties:
+                  Align: ='TextCanvas.Align'.Center
+                  Height: =16
+                  Size: =11.11
+                  Text: =ThisItem.Texto
+                  VerticalAlign: =VerticalAlign.Middle
+                  Width: =61
+                  Y: =38
+            - BotaoCadastro_13:
+                Control: Button@0.0.45
+                Properties:
+                  Appearance: ='ButtonCanvas.Appearance'.Transparent
+                  Height: =53
+                  Icon: =ThisItem.Icon
+                  IconStyle: =If(ThisItem.IsSelected,'ButtonCanvas.IconStyle'.Filled,'ButtonCanvas.IconStyle'.Outline)
+                  Layout: ='ButtonCanvas.Layout'.IconOnly
+                  OnSelect: |-
+                    =Switch(
+                        ThisItem.Texto,
+                        "Início",
+                        Navigate(
+                            TelaInicio,
+                            ScreenTransition.Fade
+                        ),
+                        "Auditorias",
+                        Navigate(
+                            TelaAuditoria,
+                            ScreenTransition.Fade
+                        ),
+                        "Cadastro",
+                        Navigate(
+                            TelaCadastro,
+                            ScreenTransition.Fade
+                        ),
+                        "Guias",
+                        Navigate(
+                            TelaDistribuicao,
+                            ScreenTransition.Fade
+                        ),
+                        Back()
+                    );
+                    Set(
+                        SelectMenu,
+                        ThisItem
+                    )
+                  PaddingBottom: =15
+                  Text: =
+                  Width: =61
+                  Y: =3

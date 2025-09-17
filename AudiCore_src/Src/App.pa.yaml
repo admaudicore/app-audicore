@@ -1,0 +1,31 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+App:
+  Properties:
+    ConfirmExit: =true
+    OnStart: |-
+      =Set(
+          VarAuditor,
+          LookUp(
+              GP02_auditores,
+              Login = First(
+                  Split(
+                      User().Email,
+                      "@"
+                  )
+              ).Value
+          )
+      );
+      Set(
+          Entrou,
+          false
+      );
+
+      Defaulttitle.BuscarGuia("2330590918,2330590803,2330590967,2330590748,2330590797,2330590785,2330590759").tempo_resposta_ms
+    Theme: =PlatinumTheme

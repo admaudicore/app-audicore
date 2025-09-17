@@ -1,0 +1,478 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  TelaDistribuicao:
+    Properties:
+      Fill: =RGBA(214, 221, 224, 1)
+      OnVisible: =Set(Varfiltro, true)
+    Children:
+      - ContGaleria:
+          Control: GroupContainer@1.3.0
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.Semilight
+            Fill: =RGBA(0, 0, 0, 0.09)
+            Height: =Parent.Height - 45
+            RadiusBottomLeft: |+
+              =0
+            RadiusBottomRight: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width - 60
+            X: =61.13
+            Y: =45
+          Children:
+            - GaleriaAuditores:
+                Control: Gallery@2.15.0
+                Variant: Vertical
+                Properties:
+                  BorderStyle: =BorderStyle.None
+                  Height: =Parent.Height - 25
+                  Items: "=With(\r\n    {\r\n        TextoPesquisa: CaixaNomeFiltro.Value,\r\n        Dados: Filter(\r\n            GP02_auditores,\r\n            \r\n            (ComboEmpresaFiltro.Selected.Value = \"Todos\" || id_empresa.NmeEmpresa = ComboEmpresaFiltro.Selected.Value)\r\n        )\r\n    },\r\n    Sort(\r\n        Filter(\r\n            Dados,\r\n            (IsBlank(TextoPesquisa) || StartsWith(\r\n                Upper(NomeAuditor),\r\n                Upper(TextoPesquisa)\r\n            ))\r\n        ),\r\n        NomeAuditor,\r\n        SortOrder.Ascending\r\n    )\r\n)"
+                  TabIndex: =1
+                  TemplateSize: =219
+                  Width: =Parent.Width-25
+                  WrapCount: =Round(Container5_3.Width/400,0)
+                  Y: =If(ContFiltro.Visible,100, ContFiltro.Y)
+                Children:
+                  - ContBaseGaleria:
+                      Control: GroupContainer@1.3.0
+                      Variant: ManualLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Height: =201
+                        Width: =Gallery6.TemplateWidth - 10
+                        X: =10
+                      Children:
+                        - ContFinalizada:
+                            Control: GroupContainer@1.3.0
+                            Variant: ManualLayout
+                            Properties:
+                              Height: =58
+                              Width: =ContPententes.Width
+                              X: =8
+                              Y: =6
+                            Children:
+                              - ContTituloFinalizada:
+                                  Control: GroupContainer@1.3.0
+                                  Variant: ManualLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =RGBA(3, 46, 0, 1)
+                                    Height: =15
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    Width: =Parent.Width
+                                  Children:
+                                    - TxtTituloFinalizada:
+                                        Control: Text@0.0.51
+                                        Properties:
+                                          Align: ='TextCanvas.Align'.Center
+                                          FontColor: =RGBA(255, 255, 255, 1)
+                                          Height: =15
+                                          Size: =11
+                                          Text: ="Finalizada"
+                                          VerticalAlign: =VerticalAlign.Middle
+                                          Width: =Parent.Width
+                              - TxtContadorFinalizada:
+                                  Control: Text@0.0.51
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.Center
+                                    Height: =41
+                                    Size: =20
+                                    Text: |-
+                                      =CountIf(
+                                          Filter(
+                                              GP03_guiasdistribuidas, 
+                                              Situacao = "Finalizado",
+                                              id_auditores.Login = ThisItem.Login
+                                          ), true
+                                      )
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    Weight: ='TextCanvas.Weight'.Bold
+                                    Width: =Parent.Width
+                                    Y: =15
+                        - ContAguardando:
+                            Control: GroupContainer@1.3.0
+                            Variant: ManualLayout
+                            Properties:
+                              Height: =58
+                              Width: =ContPententes.Width
+                              X: = ((ContPententes.X+ContPententes.Width) + (ContFinalizada.X+ContFinalizada.Width))/2 - Self.Width
+                              Y: =6
+                            Children:
+                              - ContTituloAguardando:
+                                  Control: GroupContainer@1.3.0
+                                  Variant: ManualLayout
+                                  Properties:
+                                    Fill: =RGBA(112, 84, 0, 1)
+                                    Height: =15
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    Width: =Parent.Width
+                                  Children:
+                                    - TxtTituloAguardando:
+                                        Control: Text@0.0.51
+                                        Properties:
+                                          Align: ='TextCanvas.Align'.Center
+                                          FontColor: =RGBA(255, 255, 255, 1)
+                                          Height: =15
+                                          Size: =11
+                                          Text: ="Aguardando"
+                                          VerticalAlign: =VerticalAlign.Middle
+                                          Width: =Parent.Width
+                              - TxtContadorAguardando:
+                                  Control: Text@0.0.51
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.Center
+                                    Height: =41
+                                    Size: =20
+                                    Text: |-
+                                      =CountIf(
+                                          Filter(
+                                              GP03_guiasdistribuidas, 
+                                              Situacao = "Distribuido",
+                                              id_auditores.Login = ThisItem.Login
+                                          ), true
+                                      )
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    Weight: ='TextCanvas.Weight'.Bold
+                                    Width: =Parent.Width
+                                    Y: =15
+                        - ContPententes:
+                            Control: GroupContainer@1.3.0
+                            Variant: ManualLayout
+                            Properties:
+                              Height: =58
+                              Width: =ButtonCanvas13.Width
+                              X: =ButtonCanvas13.X
+                              Y: =6
+                            Children:
+                              - ContTituloPendente:
+                                  Control: GroupContainer@1.3.0
+                                  Variant: ManualLayout
+                                  Properties:
+                                    Fill: =RGBA(79, 90, 94, 1)
+                                    Height: =15
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    Width: =Parent.Width
+                                  Children:
+                                    - TxtTituloPendente:
+                                        Control: Text@0.0.51
+                                        Properties:
+                                          Align: ='TextCanvas.Align'.Center
+                                          FontColor: =RGBA(255, 255, 255, 1)
+                                          Height: =15
+                                          Size: =11
+                                          Text: ="Pendente"
+                                          VerticalAlign: =VerticalAlign.Middle
+                                          Width: =Parent.Width
+                              - TxtContadorPendente:
+                                  Control: Text@0.0.51
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.Center
+                                    Height: =41
+                                    Size: =20
+                                    Text: |-
+                                      =CountIf(
+                                          Filter(
+                                              GP03_guiasdistribuidas, 
+                                              Situacao = "Em Auditoria",
+                                              id_auditores.Login = ThisItem.Login
+                                          ), true
+                                      )
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    Weight: ='TextCanvas.Weight'.Bold
+                                    Width: =Parent.Width
+                                    Y: =17
+                        - Container32:
+                            Control: GroupContainer@1.3.0
+                            Variant: ManualLayout
+                            Properties:
+                              Height: =120
+                              Width: =Parent.Width*0.616
+                              X: =9
+                              Y: =72
+                            Children:
+                              - BotaoCopiarNome:
+                                  Control: Button@0.0.45
+                                  Properties:
+                                    Appearance: ='ButtonCanvas.Appearance'.Transparent
+                                    Height: =20
+                                    Icon: ="Copy"
+                                    OnSelect: =Copy(TxtNmeAuditor.Text); Notify("Nome copiado", NotificationType.Information, 2000)
+                                    Text: =
+                                    Width: =23
+                                    X: =5
+                                    Y: =15
+                              - BotaoCopiarCargo:
+                                  Control: Button@0.0.45
+                                  Properties:
+                                    Appearance: ='ButtonCanvas.Appearance'.Transparent
+                                    Height: =20
+                                    Icon: ="Copy"
+                                    OnSelect: =Copy(TxtCargoAuditor.Text); Notify("Cargo copiado", NotificationType.Information, 2000)
+                                    Text: =
+                                    Width: =23
+                                    X: =5
+                                    Y: =50
+                              - BotaoCopiarEmpresa:
+                                  Control: Button@0.0.45
+                                  Properties:
+                                    Appearance: ='ButtonCanvas.Appearance'.Transparent
+                                    Height: =20
+                                    Icon: ="Copy"
+                                    OnSelect: =Copy(TxtEmpresaAuditor.Text); Notify("Empresa copiado", NotificationType.Information, 2000)
+                                    Text: =
+                                    Width: =23
+                                    X: =5
+                                    Y: =85
+                              - TxtNmeAuditor:
+                                  Control: Text@0.0.51
+                                  Properties:
+                                    Height: =20
+                                    Text: |-
+                                      =If(
+                                          First(
+                                              Split(
+                                                  ThisItem.NomeAuditor,
+                                                  " "
+                                              )
+                                          ).Value = Last(
+                                              Split(
+                                                  ThisItem.NomeAuditor,
+                                                  " "
+                                              )
+                                          ).Value,
+                                          First(
+                                              Split(
+                                                  ThisItem.NomeAuditor,
+                                                  " "
+                                              )
+                                          ).Value,
+                                          First(
+                                              Split(
+                                                  ThisItem.NomeAuditor,
+                                                  " "
+                                              )
+                                          ).Value & " " & Last(
+                                              Split(
+                                                  ThisItem.NomeAuditor,
+                                                  " "
+                                              )
+                                          ).Value
+                                      )
+                                    Weight: ='TextCanvas.Weight'.Bold
+                                    Width: =230
+                                    X: =28
+                                    Y: =14
+                              - TxtCargoAuditor:
+                                  Control: Text@0.0.51
+                                  Properties:
+                                    Height: =20
+                                    Text: =ThisItem.Cargo
+                                    Width: =230
+                                    X: =28
+                                    Y: =49
+                              - TxtEmpresaAuditor:
+                                  Control: Text@0.0.51
+                                  Properties:
+                                    Height: =20
+                                    Text: =ThisItem.id_empresa.NmeEmpresa
+                                    Width: =230
+                                    Wrap: =false
+                                    X: =28
+                                    Y: =85
+                        - ButtonCanvas13:
+                            Control: Button@0.0.45
+                            Properties:
+                              Appearance: ='ButtonCanvas.Appearance'.Primary
+                              BasePaletteColor: =RGBA(141, 229, 250, 1)
+                              FontSize: =14
+                              Height: =54
+                              Icon: ="DocumentAdd"
+                              IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                              OnSelect: |-
+                                =Navigate(TelaDistribuicaoGuias);
+                                Set(AuditorDistribuição, ThisItem);
+                                Concurrent(
+                                    Clear(ColDistribuicaofinalNova),
+                                    Clear(ColecaoEnvio),
+                                    Clear(ColenvioFinalIndi),
+                                    Reset(CodPrestador),
+                                    Reset(NmePrestador),
+                                    Reset(TpGuia),
+                                    Reset(DtaInicio),
+                                    Reset(DtaFim),
+                                    Reset(VlrMin),
+                                    Reset(VlrMax)
+                                );
+                              Text: ="Distribuir"
+                              Width: =Parent.Width*0.28
+                              X: =Parent.Width*0.69
+                              Y: =72
+                        - ButtonCanvas13_1:
+                            Control: Button@0.0.45
+                            Properties:
+                              Appearance: ='ButtonCanvas.Appearance'.Transparent
+                              FontSize: =14
+                              Height: =54
+                              Icon: ="ArrowReset"
+                              IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                              OnSelect: |-
+                                =Navigate(TelaDistribuicaoGuias);
+                                Set(AuditorDistribuição, ThisItem);
+                                Concurrent(
+                                    Clear(ColDistribuicaofinalNova),
+                                    Clear(ColecaoEnvio),
+                                    Clear(ColenvioFinalIndi),
+                                    Reset(CodPrestador),
+                                    Reset(NmePrestador),
+                                    Reset(TpGuia),
+                                    Reset(DtaInicio),
+                                    Reset(DtaFim),
+                                    Reset(VlrMin),
+                                    Reset(VlrMax)
+                                );
+                              Text: ="Devolver"
+                              Width: =ButtonCanvas13.Width
+                              X: =ButtonCanvas13.X
+                              Y: =138
+            - ContFiltro:
+                Control: GroupContainer@1.3.0
+                Variant: ManualLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: =76
+                  Visible: =Varfiltro
+                  Width: |+
+                    =Parent.Width - 43
+                  X: =15
+                  Y: =11
+                Children:
+                  - ComboEmpresaFiltro:
+                      Control: ComboBox@0.0.51
+                      Properties:
+                        DefaultSelectedItems: =["Todos"]
+                        Items: |+
+                          =Table(["Todos"],Sort(Distinct(GP10_empresa, NmeEmpresa),SortOrder.Ascending))
+
+
+                        Width: =304
+                        X: =25
+                        Y: =31
+                  - CaixaNomeFiltro:
+                      Control: TextInput@0.0.54
+                      Properties:
+                        TriggerOutput: ='TextInputCanvas.TriggerOutput'.Delayed
+                        Width: =Parent.Width - 400
+                        X: =351
+                        Y: =31
+                  - TxtEmpresaFiltro:
+                      Control: Text@0.0.51
+                      Properties:
+                        Height: =21
+                        Text: ="Empresa"
+                        Weight: ='TextCanvas.Weight'.Bold
+                        Width: =97
+                        X: =25
+                        Y: =10
+                  - TxtNomeFiltro:
+                      Control: Text@0.0.51
+                      Properties:
+                        Height: =21
+                        Text: ="Nome do Auditor"
+                        Weight: ='TextCanvas.Weight'.Bold
+                        Width: =223
+                        X: =351
+                        Y: =10
+                  - BotaoLimparFiltro:
+                      Control: Button@0.0.45
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Icon: ="Dismiss"
+                        Layout: ='ButtonCanvas.Layout'.IconOnly
+                        OnSelect: =Reset(CaixaNomeFiltro); Reset(ComboEmpresaFiltro)
+                        Width: =38
+                        X: =Parent.Width - 45
+                        Y: =31
+      - TxtConfig:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            Height: =16
+            Size: =11.11
+            Text: ="Config"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =61.13
+            Y: =Parent.Height - 25
+      - BotaoConfig:
+          Control: Button@0.0.45
+          Properties:
+            Appearance: ='ButtonCanvas.Appearance'.Transparent
+            Height: =45
+            Icon: ="Settings"
+            IconStyle: ='ButtonCanvas.IconStyle'.Outline
+            Layout: ='ButtonCanvas.Layout'.IconOnly
+            OnSelect: =Navigate(TelaConfiguracao, ScreenTransition.Fade)
+            Text: =
+            Width: =61.13
+            Y: =Parent.Height - 60
+      - BotaoFiltro:
+          Control: Button@0.0.45
+          Properties:
+            Appearance: ='ButtonCanvas.Appearance'.Transparent
+            Icon: =If(Varfiltro, "ChevronUp", "ChevronDown")
+            OnSelect: =Set(Varfiltro, !Varfiltro)
+            Text: ="Filtros"
+            X: =Parent.Width - 150
+            Y: =7
+      - ImgLogo:
+          Control: Image@2.2.3
+          Properties:
+            Height: =34
+            Image: ='image-removebg-preview (2)'
+            Width: =108
+            X: =12
+            Y: =5
+      - ImgUsuario:
+          Control: Image@2.2.3
+          Properties:
+            Height: =34
+            Image: =User().Image
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Width: =37.79
+            X: =Parent.Width - 45
+            Y: =5
+      - TxtPagina:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Start
+            Height: =23
+            Size: =15.56
+            Text: ="Plataforma de Auditoria Digital"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =724
+            X: =133
+            Y: =10
+      - Menu_2:
+          Control: CanvasComponent
+          ComponentName: Menu
+          Properties:
+            ChildTabPriority: =false
+            EnableChildFocus: =false
+            Height: =346
+            Itens: |-
+              =[{Texto: "Início", Icon: "Home"},{Texto: "Auditorias", Icon: "DocumentBulletList"},{Texto: "Cadastro", Icon: "Person"},{Texto: "Guias", Icon: "DocumentAdd"}]
+            Width: =61
+            Y: =45
